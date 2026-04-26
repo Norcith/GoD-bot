@@ -2,25 +2,41 @@ import os
 import nextcord
 from nextcord.ext import commands
 import logging
+import asyncio
 
-logging.basicConfig(level=logging.WARNING)
+logging.basicConfig(level=logging.INFO)
 
-guild_id = 1497267597631029329
 bot_token = os.getenv('DISCORD_TOKEN')
-guess_channel = 1497267598663090188
-host_channel = 1497267978259927151
-
 bot = commands.Bot()
 
+class Hosting(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+        self.guild_id = 1497267597631029329
+        self.guess_channel = 1497267598663090188
+        self.host_channel = 1497267978259927151
 
-@bot.slash_command(description="Set the item for the next round", guild_ids=[guild_id])
-async def set_item(ctx, item:str):
-    if ctx.channel.id == host_channel:
-        await ctx.send("Test")
+    #Pin hints
+    @commands.Cog.listener()
+    async def on_message(self, message):
+        if message.channel.id == self.guess_channel and 1497268204714852544 in [ping.id for ping in message.role_mentions]:
+            if not message.pinned:
+                await message.pin()
+                open("data/hints.txt", "a").write(str(message.id) + "\n")
 
-@bot.listen()
-async def on_message(message):
-    if message.channel.id == guess_channel:
-        await message.add_reaction("<:Wrong:1497346219683352586>")
+    #Detect when message is reacted with checkmark
+    @commands.Cog.listener()
+    async def on_raw_reaction_add(self, payload):
+        if payload.channel_id == self.guess_channel and payload.emoji.id == 1497346262385557536:
+            message = await self.bot.get_channel(payload.channel_id).fetch_message(payload.message_id)
+            for reaction in message.reactions:
+                if str(reaction.emoji) == "<:Correct:1497346262385557536>" and reaction.count == 1:
+                    hints = open("data/hints.txt", "r").read().split()
+                    channel = self.bot.get_channel(self.guess_channel)
+                    for hint in hints:
+                        msg = await channel.fetch_message(int(hint))
+                        await msg.unpin()
+                        open("data/hints.txt", "w").write("")
 
+bot.add_cog(Hosting(bot))
 bot.run(bot_token)
