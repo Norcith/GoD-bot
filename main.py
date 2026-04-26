@@ -41,7 +41,7 @@ class Hosting(commands.Cog):
                     for hint in hints:
                         msg = await channel.fetch_message(int(hint))
                         await msg.unpin()
-                        open("data/hints.txt", "w").write("")
+            open("data/hints.txt", "w").write("")
 
 
     #Mark all as wrong command
@@ -69,8 +69,10 @@ class Hosting(commands.Cog):
             if found:break
 
         to_react.pop()
-        for msg in to_react:
-            await msg.add_reaction("<:Wrong:1497346219683352586>")
+        await asyncio.gather(*[
+            msg.add_reaction("<:Wrong:1497346219683352586>")
+            for msg in to_react
+        ])
 
         await interaction.followup.send("Done.")
 
