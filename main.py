@@ -68,7 +68,7 @@ class Hosting(commands.Cog):
                 if found: break
             if found:break
 
-        to_react.pop[-1]
+        to_react.pop()
         for msg in to_react:
             await msg.add_reaction("<:Wrong:1497346219683352586>")
 
