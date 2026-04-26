@@ -68,13 +68,13 @@ class Hosting(commands.Cog):
                 if found: break
             if found:break
 
+        await interaction.followup.send(f"Found {len(to_react)} messages to react to. This may take a bit...")
+
         to_react.pop()
         await asyncio.gather(*[
             msg.add_reaction("<:Wrong:1497346219683352586>")
             for msg in to_react
         ])
-
-        await interaction.followup.send("Done.")
 
 
 
