@@ -1,23 +1,25 @@
-from config import channels, wrong_emoji
-from main import bot
+from config import channels, emojis
+from bot import bot
 from database.control import db
 import nextcord,asyncio
+
 
 async def pin(message):
     if 1497268204714852544 in [ping.id for ping in message.role_mentions]:
         if not message.pinned:
             await message.pin()
-            db.append("hints", message.id)
+            await db.append("hints", message.id)
 
 async def unpin():
-    hints = db.get("hints")
+    hints = await db.get("hints")
     channel = bot.get_channel(channels['guess'])
     for hint in hints:
         msg = await channel.fetch_message(int(hint))
         await msg.unpin()
-        db.set("hints",[])
+        await db.set("hints",[])
 
-async def test(interaction: nextcord.Interaction, message: nextcord.Message):
+
+async def mark_as_wrong(interaction: nextcord.Interaction, message: nextcord.Message):
     await interaction.response.defer(ephemeral=True)
     before = message
     found = False
@@ -30,15 +32,15 @@ async def test(interaction: nextcord.Interaction, message: nextcord.Message):
         for msg in batch:
             if msg.reactions:
                 for reaction in msg.reactions:
-                    if getattr(reaction.emoji, "id", None) == wrong_emoji:
+                    if getattr(reaction.emoji, "id", None) == emojis['wrong']['id'] or getattr(reaction.emoji, "id", None) == emojis['correct']['id']:
                         found = True
                         break
             to_react.append(msg)
             if found: break
         if found:break
-    await interaction.followup.send(f"Found {len(to_react)} messages to react to. This may take a bit...")
+    await interaction.followup.send(f"Reacting to {len(to_react)} messages. This may take a bit...")
     to_react.pop()
     await asyncio.gather(*[
-        msg.add_reaction("<:Wrong:1497346219683352586>")
+        msg.add_reaction(f"<:{emojis['wrong']['name']}:{emojis['wrong']['id']}>")
         for msg in to_react
     ])
