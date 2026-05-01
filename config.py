@@ -16,6 +16,6 @@ variables = {"last_winner"  :0,
              "win_streak"   :0}
 
 rarities = ["🟢","🟡","🟠","🔵"]
-achievements = {"dreamcrusher"
+achievements = {"dreamcrusher": {'label':"Dreamcrusher",'xp':10,'id':1499080445990666401,'rarity':1}
 
 }
