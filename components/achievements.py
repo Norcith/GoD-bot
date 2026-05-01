@@ -1,8 +1,7 @@
-import database.control
-from bot import bot
+from database.control import db
 from components.data_management import achieve
 
 async def on_win(message):
     #Dreamcrusher
-    if int(await database.get("last_winner")) == message.user.id and int(await database.get("win_streak")) >= 1:
-        achieve("dreamcrusher",message.user.id)
+    if int(await db.get("last_winner")) != message.author.id and int(await db.get("win_streak")) >= 1:
+        await achieve("dreamcrusher",message.author.id)
