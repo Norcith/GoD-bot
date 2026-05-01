@@ -1,5 +1,7 @@
 import aiohttp
-from config import guild_id,kiai_token
+from config import guild_id,kiai_token,achievements,channels
+from bot import bot
+
 
 async def addxp(user:int, xp: int):
     async with aiohttp.ClientSession() as session:
@@ -12,3 +14,10 @@ async def addxp(user:int, xp: int):
             json={"xp": xp}
         ) as response:
             data = await response.json()
+
+async def achieve(achievement:str, user:int):
+    achievement = achievements[achievement]
+    #TODO: Check if user already has achievement
+    xp = achievement['xp']
+    bot.fetch_channel(channels['guess']).send(f"<@{user.id}> got \'{achievement['label']}\'" + (f"({xp}k)" if xp != 0 else ''))
+    await addxp(user, xp*1000)
