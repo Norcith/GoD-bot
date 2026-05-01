@@ -12,7 +12,10 @@ channels = {"guess":1497267598663090188,
 emojis = {"correct":  {"name":"Correct",  "id":1497346262385557536},
           "wrong":    {"name":"Wrong",    "id":1497346219683352586}}
 
-
-
 variables = {"last_winner"  :0,
              "win_streak"   :0}
+
+rarities = ["🟢","🟡","🟠","🔵"]
+achievements = {"dreamcrusher"
+
+}
