@@ -15,7 +15,7 @@ class listeners(commands.Cog):
     @commands.Cog.listener()
     async def on_raw_reaction_add(self, payload):
         if payload.channel_id == channels["guess"] and payload.emoji.id == emojis["correct"]["id"]:
-            message = await self.bot.get_channel(payload.channel_id).fetch_message(payload.message_id)
+            message = await self.bot.fetch_channel(payload.channel_id).fetch_message(payload.message_id)
             for reaction in message.reactions:
                 if str(reaction.emoji) == f"<:{emojis["correct"]["name"]}:{emojis["correct"]["id"]}>" and reaction.count == 1:
                     
