@@ -1,4 +1,4 @@
-import nextcord, logging, asyncio
+import nextcord, logging
 from nextcord.ext import commands
 from config import bot_token,channels
 from bot import bot
