@@ -1,10 +1,17 @@
-import aiosqlite,json
+import aiosqlite,json,os
+from config import variables
+
+DB_PATH = os.path.join(os.path.dirname(__file__), "bot.db")
 
 async def init():
     global conn
-    conn = await aiosqlite.connect("bot.db")
+    conn = await aiosqlite.connect(DB_PATH)
     await conn.execute("CREATE TABLE IF NOT EXISTS store (key TEXT PRIMARY KEY, value TEXT)")
     await conn.commit()
+
+    for variable, default in variables.items():
+        if await db.get(variable) == None:
+            await db.set(variable,default)
 
 class db:
 
