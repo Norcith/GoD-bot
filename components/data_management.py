@@ -1,9 +1,9 @@
-import aiohttp
+import aiohttp, logging
 from config import guild_id,kiai_token,achievements,channels,rarities
 from bot import bot
 
 
-async def addxp(user:int, xp: int):
+async def addxp(user:int, xp:int):
     async with aiohttp.ClientSession() as session:
         async with session.patch(
             f"https://www.kiai.app/api/v2/{guild_id}/member/{user}/xp",
@@ -14,6 +14,8 @@ async def addxp(user:int, xp: int):
             json={"xp": xp}
         ) as response:
             data = await response.json()
+            if response.status != 200:
+               logging.warning(f"addxp failed for {user}: {data}")
 
 async def achieve(achievement:str, user:int):
     achievement = achievements[achievement]
