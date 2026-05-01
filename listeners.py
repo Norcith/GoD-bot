@@ -18,7 +18,8 @@ class listeners(commands.Cog):
             message = await self.bot.fetch_channel(payload.channel_id)
             message = await message.fetch_message(payload.message_id)
             for reaction in message.reactions:
-                if str(reaction.emoji) == f"<:{emojis["correct"]["name"]}:{emojis["correct"]["id"]}>" and reaction.count == 1:
+                correct = emojis['correct']
+                if str(reaction.emoji) == f"<:{correct['name']}:{correct['id']}>" and reaction.count == 1:
                     
                     await host_utils.unpin()
 

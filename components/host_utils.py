@@ -45,7 +45,8 @@ async def mark_as_wrong(interaction: nextcord.Interaction, message: nextcord.Mes
     await interaction.followup.send(f"Reacting to {len(to_react)} messages. This may take a bit...")
     to_react.pop()
     await asyncio.gather(*[
-        msg.add_reaction(f"<:{emojis["wrong"]["name"]}:{emojis["wrong"]["id"]}>")
+        wrong = emojis['wrong']
+        msg.add_reaction(f"<:{wrong['name']}:{emojis['id']}>")
         for msg in to_react
         ], return_exceptions=True)
     
