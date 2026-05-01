@@ -13,10 +13,14 @@ async def pin(message):
 async def unpin():
     hints = await db.get("hints")
     channel = bot.get_channel(channels["guess"])
-    for hint in hints:
-        msg = await channel.fetch_message(int(hint))
-        await msg.unpin()
-        await db.set("hints",[])
+    async def fetch_and_unpin(hint):
+        try:
+            msg = await channel.fetch_message(int(hint))
+            await msg.unpin()
+        except nextcord.NotFound:
+            pass
+    await asyncio.gather(*[fetch_and_unpin(h) for h in hints])
+    await db.set("hints",[])
 
 
 async def mark_as_wrong(interaction: nextcord.Interaction, message: nextcord.Message):
@@ -43,4 +47,5 @@ async def mark_as_wrong(interaction: nextcord.Interaction, message: nextcord.Mes
     await asyncio.gather(*[
         msg.add_reaction(f"<:{emojis["wrong"]["name"]}:{emojis["wrong"]["id"]}>")
         for msg in to_react
-    ])
+        ], return_exceptions=True)
+    
