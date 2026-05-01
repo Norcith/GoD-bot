@@ -21,5 +21,8 @@ async def achieve(achievement:str, user:int):
     achievement = achievements[achievement]
     #TODO: Check if user already has achievement
     xp = achievement["xp"]
-    bot.fetch_channel(channels["guess"]).send(f"<@{user.id}> got \'{achievement["label"]}\' {rarities[achievement["rarity"]]}" + (f"({xp}k)" if xp != 0 else ""))
+    channel = await bot.fetch_channel(channels["guess"])
+    await channel.send(
+        f"<@{user.id}> got \'{achievement["label"]}\' {rarities[achievement["rarity"]]}" + (f"({xp}k)" if xp != 0 else "")
+        )
     await addxp(user, xp*1000)

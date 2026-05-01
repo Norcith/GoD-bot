@@ -19,10 +19,9 @@ class listeners(commands.Cog):
             if not channel:
                 channel = self.bot.fetch_channel(payload.channel_id)
             message = await channel.fetch_message(payload.message_id)
-            for reaction in message.reactions:
-                correct = emojis['correct']
-                if str(reaction.emoji) == f"<:{correct['name']}:{correct['id']}>" and reaction.count == 1:
-                    
+            reaction = nextcord.utils.get(message.reactions, emoji__name=emojis["correct"]["name"])
+            if reaction and reaction.count == 1:
+
                     await host_utils.unpin()
 
     @nextcord.message_command(name="Mark wrong until here")

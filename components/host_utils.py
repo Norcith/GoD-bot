@@ -5,7 +5,7 @@ import nextcord,asyncio
 
 
 async def pin(message):
-    if 1497268204714852544 in [ping.id for ping in message.role_mentions]:
+    if nextcord.utils.get(message.role_mentions, id=1497268204714852544): #TODO: replace id wih config var
         if not message.pinned:
             await message.pin()
             await db.append("hints", message.id)
@@ -35,18 +35,17 @@ async def mark_as_wrong(interaction: nextcord.Interaction, message: nextcord.Mes
         before = batch[-1]
         for msg in batch:
             if msg.reactions:
-                for reaction in msg.reactions:
-                    if getattr(reaction.emoji, "id", None) == emojis["wrong"]["id"] or getattr(reaction.emoji, "id", None) == emojis["correct"]["id"]:
-                        found = True
-                        break
+                if nextcord.utils.get(msg.reactions, emoji=emojis["wrong"]["id"]) or nextcord.utils.get(msg.reactions, emoji=emojis["correct"]["id"]):
+                    found = True
             to_react.append(msg)
             if found: break
         if found:break
     await interaction.followup.send(f"Reacting to {len(to_react)} messages. This may take a bit...")
     to_react.pop()
+    
+    wrong = emojis['wrong']
     await asyncio.gather(*[
-        wrong = emojis['wrong']
-        msg.add_reaction(f"<:{wrong['name']}:{emojis['id']}>")
+        msg.add_reaction(f"<:{wrong['name']}:{wrong['id']}>")
         for msg in to_react
-        ], return_exceptions=True)
+    ], return_exceptions=True)
     
