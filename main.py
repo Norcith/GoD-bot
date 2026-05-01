@@ -3,7 +3,7 @@ from nextcord.ext import commands
 from config import bot_token,channels
 from bot import bot
 
-logging.basicConfig(level=11)
+logging.basicConfig(level=19)
 
 @bot.event
 async def on_ready():
