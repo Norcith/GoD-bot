@@ -12,7 +12,7 @@ async def pin(message):
 
 async def unpin():
     hints = await db.get("hints")
-    channel = bot.get_channel(channels['guess'])
+    channel = bot.get_channel(channels["guess"])
     for hint in hints:
         msg = await channel.fetch_message(int(hint))
         await msg.unpin()
@@ -32,7 +32,7 @@ async def mark_as_wrong(interaction: nextcord.Interaction, message: nextcord.Mes
         for msg in batch:
             if msg.reactions:
                 for reaction in msg.reactions:
-                    if getattr(reaction.emoji, "id", None) == emojis['wrong']['id'] or getattr(reaction.emoji, "id", None) == emojis['correct']['id']:
+                    if getattr(reaction.emoji, "id", None) == emojis["wrong"]["id"] or getattr(reaction.emoji, "id", None) == emojis["correct"]["id"]:
                         found = True
                         break
             to_react.append(msg)
@@ -41,6 +41,6 @@ async def mark_as_wrong(interaction: nextcord.Interaction, message: nextcord.Mes
     await interaction.followup.send(f"Reacting to {len(to_react)} messages. This may take a bit...")
     to_react.pop()
     await asyncio.gather(*[
-        msg.add_reaction(f"<:{emojis['wrong']['name']}:{emojis['wrong']['id']}>")
+        msg.add_reaction(f"<:{emojis["wrong"]["name"]}:{emojis["wrong"]["id"]}>")
         for msg in to_react
     ])

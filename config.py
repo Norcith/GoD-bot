@@ -2,15 +2,15 @@ from dotenv import load_dotenv
 import os
 
 load_dotenv()
-bot_token = os.getenv('DISCORD_KEY')
-kiai_token = os.getenv('KIAI_KEY')
+bot_token = os.getenv("DISCORD_KEY")
+kiai_token = os.getenv("KIAI_KEY")
 
 guild_id = 1497267597631029329
 
 channels = {"guess":1497267598663090188,
             "host":1497267978259927151}
-emojis = {'correct':  {'name':"Correct",  'id':1497346262385557536},
-          'wrong':    {'name':"Wrong",    'id':1497346219683352586}}
+emojis = {"correct":  {"name":"Correct",  "id":1497346262385557536},
+          "wrong":    {"name":"Wrong",    "id":1497346219683352586}}
 
 
 
