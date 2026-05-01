@@ -1,8 +1,6 @@
-config.py :
-    - Finish var defs
-listeners.py:
+- listeners.py:
     - export
-main.py:
+- main.py:
     - Finish setups
 
 - ratelimiting & condions on slash command
