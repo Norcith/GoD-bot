@@ -15,3 +15,8 @@ async def post_win(message):
 
 async def on_message(message):
     await db.add("adv_flawless",1,message.author.id)
+
+async def bad_reaction(payload):
+    messages = await db.get("adv_flawless")
+    messages.pop(str(message.author.id))
+    await db.set('adv_flawless',messages)

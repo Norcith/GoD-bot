@@ -3,6 +3,8 @@ from nextcord.ext import commands
 from config import channels, emojis, roles
 from components import host_utils,achievements,data_management
 from database.control import db
+
+
 class listeners(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
@@ -24,10 +26,7 @@ class listeners(commands.Cog):
 
         if payload.channel_id == channels["guess"]:
             if payload.emoji.id in [emojis['inaccuracy']['id'],emojis['mistake']['id'],emojis['blunder']['id']]:
-                #TODO: Move to achievements file
-                messages = await db.get("adv_flawless")
-                messages.pop(str(message.author.id))
-                await db.set('adv_flawless',messages)
+                await achievements.bad_reaction(payload)
 
             if payload.emoji.id == emojis["correct"]["id"]:
 
