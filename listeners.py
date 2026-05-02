@@ -1,6 +1,6 @@
 import nextcord
 from nextcord.ext import commands
-from config import channels, emojis
+from config import channels, emojis, roles
 from components import host_utils,achievements,data_management
 
 class listeners(commands.Cog):
@@ -10,7 +10,10 @@ class listeners(commands.Cog):
     @commands.Cog.listener()
     async def on_message(self, message):
         if message.channel.id == channels["guess"]:
-            await host_utils.pin(message)
+            if nextcord.utils.get(message.role_mentions, id=1497268204714852544): #TODO: replace id wih config var
+                await host_utils.pin(message)
+            else:
+                await achievements.on_message(message)
 
     @commands.Cog.listener()
     async def on_raw_reaction_add(self, payload):
