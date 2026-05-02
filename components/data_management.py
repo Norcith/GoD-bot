@@ -28,7 +28,7 @@ async def achieve(achievement:str, user:int):
     xp = achievement["xp"]
     if not nextcord.utils.get(member.roles, id=id):
 
-        channel = await bot.fetch_channel(channels["guess"])
+        channel = await bot.fetch_channel(channels['host'])
         await channel.send(
             f"<@{user}> got \'{achievement["label"]}\' {rarities[achievement["rarity"]]}" + (f"({xp}k)" if xp != 0 else "")
             )
