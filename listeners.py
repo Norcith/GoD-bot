@@ -10,7 +10,7 @@ class listeners(commands.Cog):
     @commands.Cog.listener()
     async def on_message(self, message):
         if message.channel.id == channels["guess"]:
-            if nextcord.utils.get(message.role_mentions, id=1497268204714852544): #TODO: replace id wih config var
+            if nextcord.utils.get(message.role_mentions, id=roles['ping']):
                 await host_utils.pin(message)
             else:
                 await achievements.on_message(message)

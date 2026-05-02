@@ -20,12 +20,14 @@ emojis = {
     'mistake':      {'name':"Mistake", 'id':1500129453848793199},
     'blunder':      {'name':"Blunder", 'id':1500129408722141235}
     }
+roles = {'ping':1497268204714852544}
 
 variables = {
     'last_winner'  :0,
     'win_streak'   :0,
     'hints'        :[],
-    '24h_winners'  :[] 
+    '24h_winners'  :[],
+    'adv_flawless' :{}
              }
 
 rarities = ['🟢','🟡','🟠','🔵']
