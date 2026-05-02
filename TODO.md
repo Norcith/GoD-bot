@@ -7,7 +7,7 @@ Logs
 ~~Flawless~~
 Already?
 Brilliant?
-Brilliant.
+~~Brilliant.~~
 Special Guest!
 Back to back!
 Let others win!
