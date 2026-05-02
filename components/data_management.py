@@ -28,7 +28,7 @@ async def achieve(achievement:str, user:int):
     xp = achievement["xp"]
     if not nextcord.utils.get(member.roles, id=id):
 
-        channel = await bot.fetch_channel(channels['host'])
+        channel = await bot.fetch_channel(channels['announce'])
         await channel.send(
             f"<@{user}> got \'{achievement["label"]}\' {rarities[achievement["rarity"]]} " + (f"({xp}k)" if xp != 0 else "")
             )
@@ -43,4 +43,4 @@ async def update_win(message):
        await db.set("win_streak", 0)
        await db.set("last_winner", id)
 
-    db.set("adv_flawless",{})
+    await db.set("adv_flawless",{})
