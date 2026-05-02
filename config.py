@@ -18,7 +18,9 @@ emojis = {
 
 variables = {
     'last_winner'  :0,
-    'win_streak'   :0
+    'win_streak'   :0,
+    'hints'        :[],
+    '24h_winners'  :[] 
              }
 
 rarities = ['🟢','🟡','🟠','🔵']
