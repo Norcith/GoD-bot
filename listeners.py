@@ -26,7 +26,7 @@ class listeners(commands.Cog):
 
         if payload.channel_id == channels["guess"]:
             if payload.emoji.id in [emojis['inaccuracy']['id'],emojis['mistake']['id'],emojis['blunder']['id']]:
-                await achievements.bad_reaction(payload)
+                await achievements.bad_reaction(message)
 
             if payload.emoji.id == emojis["correct"]["id"]:
 
