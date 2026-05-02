@@ -23,6 +23,9 @@ class listeners(commands.Cog):
             if reaction and reaction.count == 1:
 
                     await host_utils.unpin()
+                    await achievements.pre_win(message)
+                    await data_management.update_win(message)
+                    #await achievements.post_win(message)
 
     @nextcord.message_command(name="Mark wrong until here")
     async def test(self, interaction: nextcord.Interaction, message: nextcord.Message):
