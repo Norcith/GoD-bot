@@ -4,7 +4,7 @@ Logs
 
 ~~Dreamcrusher~~
 ~~Pure. Genius. Strategy.~~
-Flawless
+~~Flawless~~
 Already?
 Brilliant?
 Brilliant.
