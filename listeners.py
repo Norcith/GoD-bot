@@ -28,6 +28,9 @@ class listeners(commands.Cog):
             if payload.emoji.id in [emojis['inaccuracy']['id'],emojis['mistake']['id'],emojis['blunder']['id']]:
                 await achievements.bad_reaction(message)
 
+            if payload.emoji.id == emojis['brilliant']['id']:
+                await achievements.brilliant_reaction(message)
+
             if payload.emoji.id == emojis["correct"]["id"]:
 
                 reaction = nextcord.utils.get(message.reactions, emoji__name=emojis["correct"]["name"])
