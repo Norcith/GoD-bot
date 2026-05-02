@@ -37,7 +37,7 @@ async def achieve(achievement:str, user:int):
 
 async def update_win(message):
     id = message.author.id
-    if int(await db.get("last_winner")) == id:
+    if await db.get("last_winner") == id:
         await db.append("win_streak", 1, append=False)
     else:
        await db.set("win_streak", 0)
