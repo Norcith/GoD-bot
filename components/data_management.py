@@ -37,11 +37,8 @@ async def achieve(achievement:str, user:int):
 
 async def update_win(message):
     id = message.author.id
-    logging.log(level=19,msg=id)
     if int(await db.get("last_winner")) == id:
         await db.append("win_streak", 1, append=False)
-        logging.log(level=19,msg=True)
     else:
        await db.set("win_streak", 0)
        await db.set("last_winner", id)
-       logging.log(level=19,msg=False)
