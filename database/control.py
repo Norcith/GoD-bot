@@ -27,6 +27,7 @@ class db:
     
     @staticmethod
     async def add(key,value,additional=None):
+        additional = str(additional)
         types = {int:0,str:""}
         data = await db.get(key)
         if isinstance(data, list):
