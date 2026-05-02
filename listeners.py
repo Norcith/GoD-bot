@@ -22,8 +22,8 @@ class listeners(commands.Cog):
             reaction = nextcord.utils.get(message.reactions, emoji__name=emojis["correct"]["name"])
             if reaction and reaction.count == 1:
 
-                    await host_utils.unpin()
                     await achievements.pre_win(message)
+                    await host_utils.unpin()
                     await data_management.update_win(message)
                     #await achievements.post_win(message)
 
