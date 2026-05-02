@@ -36,10 +36,9 @@ class listeners(commands.Cog):
                 reaction = nextcord.utils.get(message.reactions, emoji__name=emojis["correct"]["name"])
                 if reaction and reaction.count == 1:
 
-                        await achievements.pre_win(message)
+                        await achievements.win(message)
                         await host_utils.unpin()
                         await data_management.update_win(message)
-                        await achievements.post_win(message)
 
     @nextcord.message_command(name="Mark wrong until here")
     async def test(self, interaction: nextcord.Interaction, message: nextcord.Message):
