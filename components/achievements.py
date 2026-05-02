@@ -9,3 +9,9 @@ async def pre_win(message):
     #Pure genius strategy
     if await db.get("hints") == []:
         await achieve("puregeniusstrategy",author)
+
+async def post_win(message):
+    pass
+
+async def on_message(message):
+    await db.add("adv_flawless",1,message.author.id)

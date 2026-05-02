@@ -5,10 +5,9 @@ import nextcord,asyncio
 
 
 async def pin(message):
-    if nextcord.utils.get(message.role_mentions, id=1497268204714852544): #TODO: replace id wih config var
-        if not message.pinned:
-            await message.pin()
-            await db.add("hints", message.id)
+    if not message.pinned:
+        await message.pin()
+        await db.add("hints", message.id)
 
 async def unpin():
     hints = await db.get("hints")
