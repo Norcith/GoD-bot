@@ -30,7 +30,7 @@ async def achieve(achievement:str, user:int):
 
         channel = await bot.fetch_channel(channels['host'])
         await channel.send(
-            f"<@{user}> got \'{achievement["label"]}\' {rarities[achievement["rarity"]]}" + (f"({xp}k)" if xp != 0 else "")
+            f"<@{user}> got \'{achievement["label"]}\' {rarities[achievement["rarity"]]} " + (f"({xp}k)" if xp != 0 else "")
             )
         await addxp(user, xp*1000)
         await member.add_roles(role)
@@ -38,7 +38,9 @@ async def achieve(achievement:str, user:int):
 async def update_win(message):
     id = message.author.id
     if await db.get("last_winner") == id:
-        await db.append("win_streak", 1, append=False)
+        await db.add("win_streak", 1)
     else:
        await db.set("win_streak", 0)
        await db.set("last_winner", id)
+
+    db.set("adv_flawless",{})
