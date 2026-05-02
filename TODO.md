@@ -1,6 +1,4 @@
-- listeners.py:
-    - export
-- main.py:
-    - Finish setups
+Logs
+> Send deubg channel
 
-- ratelimiting & condions on slash command
+Current achievement: 2
