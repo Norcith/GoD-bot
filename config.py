@@ -14,8 +14,8 @@ channels = {
 emojis = {
     'correct':      {'name':"Correct", 'id':1497346262385557536},
     'wrong':        {'name':"Wrong", 'id':1497346219683352586},
-    'brilliant':    {'name':"", 'id':0},
-    'great':        {'name':"", 'id':0},
+    'brilliant':    {'name':"Brilliant", 'id':1500174330724614215},
+    'great':        {'name':"Great", 'id':1500174092689739859},
     'inaccuracy':   {'name':"Inaccuracy", 'id':1500129521377214654},
     'mistake':      {'name':"Mistake", 'id':1500129453848793199},
     'blunder':      {'name':"Blunder", 'id':1500129408722141235}
