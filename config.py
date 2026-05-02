@@ -34,5 +34,8 @@ rarities = ['🟢','🟡','🟠','🔵']
 achievements = {
     'dreamcrusher': {'label':"Dreamcrusher",'xp':10,'id':1499080445990666401,'rarity':1},
     'puregeniusstrategy': {'label':"Pure. Genius. Strategy.",'xp':40,'id':1499080445990666401,'rarity':2},
-    'guessanddie': {'label':"Guess AND Die",'xp':0,'id':1499080445990666401,'rarity':0}
+    'guessanddie': {'label':"Guess AND Die",'xp':0,'id':1499080445990666401,'rarity':0},
+    'flawless': {'label':"Guess AND Die",'xp':0,'id':1499080445990666401,'rarity':0},
+    'great': {'label':"Brilliant?",'xp':10,'id':1499080445990666401,'rarity':1},
+    'brilliant': {'label':"Brilliant.",'xp':0,'id':1499080445990666401,'rarity':1},
 }
