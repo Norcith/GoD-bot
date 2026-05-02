@@ -11,7 +11,11 @@ async def win(message):
         await achieve("puregeniusstrategy",author)
 
 async def on_message(message):
-    await db.add("adv_flawless",1,message.author.id)
+    user = message.author.id
+    await db.add("adv_flawless",1,user)
+    messages = await db.get('adv_flawless')
+    if messages.get(str(user),None) >= 5:
+        await achieve('flawless',user)
 
 
 async def bad_reaction(message):
