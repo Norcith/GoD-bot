@@ -26,10 +26,13 @@ class db:
         return json.loads(row[0]) if row else default
     
     @staticmethod
-    async def append(key,value,append:bool=True):
+    async def add(key,value,additional=None):
+        types = {int:0,str:""}
         data = await db.get(key)
-        if append:
+        if isinstance(data, list):
             data.append(value)
+        elif isinstance(data, dict):
+            data[additional] = data.get(additional,types[type(value)]) + value
         else:
             data += value
         await db.set(key,data)

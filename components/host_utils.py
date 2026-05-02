@@ -8,7 +8,7 @@ async def pin(message):
     if nextcord.utils.get(message.role_mentions, id=1497268204714852544): #TODO: replace id wih config var
         if not message.pinned:
             await message.pin()
-            await db.append("hints", message.id)
+            await db.add("hints", message.id)
 
 async def unpin():
     hints = await db.get("hints")
@@ -23,6 +23,7 @@ async def unpin():
     await db.set("hints",[])
 
 
+#TODO: Prevent reacing to "xx has pinned" messages
 async def mark_as_wrong(interaction: nextcord.Interaction, message: nextcord.Message):
     await interaction.response.defer(ephemeral=True)
     before = message
