@@ -17,6 +17,7 @@ class listeners(commands.Cog):
             else:
                 await achievements.on_message(message)
 
+
     @commands.Cog.listener()
     async def on_raw_reaction_add(self, payload):                
         channel = self.bot.get_channel(payload.channel_id)
@@ -40,9 +41,11 @@ class listeners(commands.Cog):
                         await host_utils.unpin()
                         await data_management.update_win(message)
 
+
     @nextcord.message_command(name="Mark wrong until here")
     async def test(self, interaction: nextcord.Interaction, message: nextcord.Message):
         await host_utils.mark_as_wrong(interaction,message)
+
 
 def setup(bot):
     bot.add_cog(listeners(bot))

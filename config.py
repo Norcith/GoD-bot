@@ -35,6 +35,7 @@ achievements = {
     'dreamcrusher': {'label':"Dreamcrusher",'xp':10,'id':1499080445990666401,'rarity':1},
     'puregeniusstrategy': {'label':"Pure. Genius. Strategy.",'xp':40,'id':1499080445990666401,'rarity':2},
     'flawless': {'label':"Flawless",'xp':5,'id':1499080445990666401,'rarity':1},
+    'already': {'label':"Already?",'xp':20,'id':1500294727872811098,'rarity':2},
     'great': {'label':"Brilliant?",'xp':10,'id':1499080445990666401,'rarity':1},
     'brilliant': {'label':"Brilliant.",'xp':0,'id':1499080445990666401,'rarity':1},
 }

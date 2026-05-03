@@ -1,11 +1,9 @@
 Logs
-> Send deubg channel
-
 
 ~~Dreamcrusher~~
 ~~Pure. Genius. Strategy.~~
 ~~Flawless~~
-Already?
+~~Already?~~
 Brilliant?
 ~~Brilliant.~~
 Special Guest!
