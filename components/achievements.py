@@ -7,6 +7,13 @@ async def win(message):
     #Dreamcrusher
     if await db.get("last_winner") != message.author.id and await db.get("win_streak") >= 1:
         await achieve("dreamcrusher",author)
+    #TODO:Test streak achievements
+    #Back to back
+    if await db.get("last_winner") == message.author.id and await db.get("win_streak") == 1:
+        await achieve("backtoback",author)
+    #Let others win
+    if await db.get("last_winner") == message.author.id and await db.get("win_streak") == 2:
+        await achieve("backtobacktoback",author)
     #Pure genius strategy
     if await db.get("hints") == []:
         await achieve("puregeniusstrategy",author)
@@ -14,7 +21,7 @@ async def win(message):
     msg1 = datetime.datetime.fromisoformat(await db.get('round_start_time'))
     msg2 = message.created_at
     if msg1 and (msg1 - msg2) <= datetime.timedelta(minutes=10):
-        await achieve('already',author)
+        await achieve('already',author)    
 
 async def on_message(message):
     author = message.author.id

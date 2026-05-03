@@ -38,4 +38,6 @@ achievements = {
     'already': {'label':"Already?",'xp':20,'id':1500294727872811098,'rarity':2},
     'great': {'label':"Brilliant?",'xp':10,'id':1499080445990666401,'rarity':1},
     'brilliant': {'label':"Brilliant.",'xp':0,'id':1499080445990666401,'rarity':1},
+    'backtoback': {'label':"Back to back!",'xp':10,'id':1499080445990666401,'rarity':1},
+    'backtobacktoback': {'label':"Let others win!.",'xp':20,'id':1499080445990666401,'rarity':2},
 }
