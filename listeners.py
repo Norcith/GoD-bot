@@ -43,9 +43,9 @@ class listeners(commands.Cog):
                         await data_management.update_win(message) #Update win
 
 
-    @nextcord.message_command(name="Mark wrong until here")
+"""     @nextcord.message_command(name="Mark wrong until here")
     async def test(self, interaction: nextcord.Interaction, message: nextcord.Message):
-        await host_utils.mark_as_wrong(interaction,message)
+        await host_utils.mark_as_wrong(interaction,message) """
 
 
 def setup(bot):

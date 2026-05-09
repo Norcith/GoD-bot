@@ -22,7 +22,7 @@ async def unpin():
     await db.set("hints",[])
 
 
-#TODO: Prevent reacing to "xx has pinned" messages
+""" #TODO: Prevent reacing to "xx has pinned" messages
 async def mark_as_wrong(interaction: nextcord.Interaction, message: nextcord.Message):
     await interaction.response.defer(ephemeral=True)
     before = message
@@ -49,5 +49,5 @@ async def mark_as_wrong(interaction: nextcord.Interaction, message: nextcord.Mes
     await asyncio.gather(*[
         msg.add_reaction(f"<:{wrong['name']}:{wrong['id']}>")
         for msg in to_react
-    ], return_exceptions=True)
+    ], return_exceptions=True) """
     
