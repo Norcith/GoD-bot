@@ -7,8 +7,8 @@ Logs
 Brilliant?
 ~~Brilliant.~~
 Special Guest!
-Back to back!
-Let others win!
+~~Back to back!~~
+~~Let others win!~~
 Severely Damaged Target
 Fell Off Hard
 I always comeback.
