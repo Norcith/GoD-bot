@@ -12,34 +12,35 @@ class listeners(commands.Cog):
     @commands.Cog.listener()
     async def on_message(self, message):
         if message.channel.id == channels["guess"]:
-            if nextcord.utils.get(message.role_mentions, id=roles['ping']):
+            if nextcord.utils.get(message.role_mentions, id=roles['ping']): #Pin message
                 await host_utils.pin(message)
-            else:
+            else:   #Call on message achievements
                 await achievements.on_message(message)
 
 
     @commands.Cog.listener()
-    async def on_raw_reaction_add(self, payload):                
+    async def on_raw_reaction_add(self, payload):
+        #Fetch channel
         channel = self.bot.get_channel(payload.channel_id)
         if not channel:
             channel = self.bot.fetch_channel(payload.channel_id)
         message = await channel.fetch_message(payload.message_id)
 
         if payload.channel_id == channels["guess"]:
-            if payload.emoji.id in [emojis['inaccuracy']['id'],emojis['mistake']['id'],emojis['blunder']['id']]:
+            if payload.emoji.id in [emojis['inaccuracy']['id'],emojis['mistake']['id'],emojis['blunder']['id']]:    #Bad reaction achievements
                 await achievements.bad_reaction(message)
 
-            if payload.emoji.id == emojis['brilliant']['id']:
+            if payload.emoji.id == emojis['brilliant']['id']: #Brilliant reaction achievements
                 await achievements.brilliant_reaction(message)
 
+            #Correct reaction achievements
             if payload.emoji.id == emojis["correct"]["id"]:
-
                 reaction = nextcord.utils.get(message.reactions, emoji__name=emojis["correct"]["name"])
                 if reaction and reaction.count == 1:
 
-                        await achievements.win(message)
-                        await host_utils.unpin()
-                        await data_management.update_win(message)
+                        await achievements.win(message) #On win achievements
+                        await host_utils.unpin() #Unpin
+                        await data_management.update_win(message) #Update win
 
 
     @nextcord.message_command(name="Mark wrong until here")
