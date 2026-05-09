@@ -1,4 +1,4 @@
-import aiohttp, logging, nextcord
+import aiohttp, logging, nextcord, datetime
 from config import guild_id,kiai_token,achievements,channels,rarities
 from bot import bot
 from database.control import db
@@ -16,7 +16,7 @@ async def addxp(user:int, xp:int):
         ) as response:
             data = await response.json()
             if response.status != 200:
-               logging.warning(f"addxp failed for {user}: {data}")
+               logging.error(f"addxp failed for {user}: {data}")
 
 async def achieve(achievement:str, user:int):
     achievement = achievements[achievement]
@@ -44,3 +44,11 @@ async def update_win(message):
        await db.set("last_winner", id)
 
     await db.set("adv_flawless",{})
+    await db.set("round_start_time",None)
+    await db.set("hints",[])
+
+async def on_hint(message):
+    #Achievement - Already
+    hints = await db.get('hints')
+    if len(hints) == 1:
+        await db.set('round_start_time', message.created_at.replace(tzinfo=None).isoformat())

@@ -14,6 +14,8 @@ class listeners(commands.Cog):
         if message.channel.id == channels["guess"]:
             if nextcord.utils.get(message.role_mentions, id=roles['ping']): #Pin message
                 await host_utils.pin(message)
+                await data_management.on_hint(message) #Cotains 'Already?' achievement
+
             else:   #Call on message achievements
                 await achievements.on_message(message)
 

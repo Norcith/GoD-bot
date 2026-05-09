@@ -1,13 +1,12 @@
 from database.control import db
 from components.data_management import achieve
-import datetime
+import datetime 
 
 async def win(message):
     author = message.author.id
     #Dreamcrusher
     if await db.get("last_winner") != message.author.id and await db.get("win_streak") >= 1:
         await achieve("dreamcrusher",author)
-    #TODO:Test streak achievements
     #Back to back
     if await db.get("last_winner") == message.author.id and await db.get("win_streak") == 1:
         await achieve("backtoback",author)
@@ -18,22 +17,21 @@ async def win(message):
     if await db.get("hints") == []:
         await achieve("puregeniusstrategy",author)
     #Already
-    msg1 = datetime.datetime.fromisoformat(await db.get('round_start_time'))
-    msg2 = message.created_at
-    if msg1 and (msg1 - msg2) <= datetime.timedelta(minutes=10):
-        await achieve('already',author)    
+    round_start = await db.get('round_start_time')
+    if round_start:
+        msg1 = datetime.datetime.fromisoformat(str(round_start))
+        msg2 = message.created_at.replace(tzinfo=None)
+        if (msg2 - msg1) <= datetime.timedelta(minutes=1):
+            await achieve('already',message.author.id)
 
 async def on_message(message):
     author = message.author.id
     #Flawless
-    await db.add("adv_flawless",1,author)
-    messages = await db.get('adv_flawless')
-    if messages.get(str(author),None) >= 5:
-        await achieve('flawless',author)
-    #Already
-    hints = await db.get('hints')
-    if len(hints) == 1:
-        await db.set('round_start_time',str(message.created_at))
+    if await db.get("hints") == []:
+        await db.add("adv_flawless",1,author)
+        messages = await db.get('adv_flawless')
+        if messages.get(str(author),None) >= 8:
+            await achieve('flawless',author)
 
 
 async def bad_reaction(message):

@@ -19,7 +19,6 @@ async def unpin():
         except nextcord.NotFound:
             pass
     await asyncio.gather(*[fetch_and_unpin(h) for h in hints])
-    await db.set("hints",[])
 
 
 """ #TODO: Prevent reacing to "xx has pinned" messages
