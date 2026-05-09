@@ -2,8 +2,8 @@ from dotenv import load_dotenv
 import os
 
 load_dotenv()
-bot_token = os.getenv('DISCORD_KEY')
-kiai_token = os.getenv('KIAI_KEY')
+bot_token = str(os.getenv('DISCORD_KEY'))
+kiai_token = str(os.getenv('KIAI_KEY'))
 
 guild_id = 1497267597631029329
 
@@ -32,12 +32,12 @@ variables = {
 
 rarities = ['🟢','🟡','🟠','🔵']
 achievements = {
-    'dreamcrusher': {'label':"Dreamcrusher",'xp':10,'id':1499080445990666401,'rarity':1},
-    'puregeniusstrategy': {'label':"Pure. Genius. Strategy.",'xp':40,'id':1499080445990666401,'rarity':2},
-    'flawless': {'label':"Flawless",'xp':5,'id':1499080445990666401,'rarity':1},
-    'already': {'label':"Already?",'xp':20,'id':1500294727872811098,'rarity':2},
-    'great': {'label':"Brilliant?",'xp':10,'id':1499080445990666401,'rarity':1},
-    'brilliant': {'label':"Brilliant.",'xp':0,'id':1499080445990666401,'rarity':1},
-    'backtoback': {'label':"Back to back!",'xp':10,'id':1499080445990666401,'rarity':1},
-    'backtobacktoback': {'label':"Let others win!.",'xp':20,'id':1499080445990666401,'rarity':2},
+    'dreamcrusher': {'label':"Dreamcrusher",'xp':10,'id':1500514541832765501,'rarity':1},
+    'puregeniusstrategy': {'label':"Pure. Genius. Strategy.",'xp':40,'id':1500514591568953467,'rarity':2},
+    'flawless': {'label':"Flawless",'xp':5,'id':1500514622397218977,'rarity':1},
+    'already': {'label':"Already?",'xp':20,'id':1500514658484748440,'rarity':2},
+    'great': {'label':"Brilliant?",'xp':10,'id':1500514679632695397,'rarity':1},
+    'brilliant': {'label':"Brilliant.",'xp':0,'id':1500514702826930288,'rarity':1},
+    'backtoback': {'label':"Back to back!",'xp':10,'id':1500514953902293013,'rarity':1},
+    'backtobacktoback': {'label':"Let others win!",'xp':20,'id':1500514978493370480,'rarity':2},
 }
