@@ -34,6 +34,11 @@ async def achieve(achievement:str, user:int):
             )
         await addxp(user, xp*1000)
         await member.add_roles(role)
+        #Collector achievements
+        roles = {role.id for role in member.roles}
+        valid = {adv for adv in achievements}
+        owned = list(roles & valid)
+        logging.debug(f"Winner has {len(owned)} achievements")
 
 async def update_win(message):
     id = message.author.id
