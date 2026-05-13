@@ -5,6 +5,7 @@
 
 # TESTs
 - Collector
+- Brilliant?
 
 # TODOs
 - Logging
@@ -14,7 +15,7 @@
 - ~~Pure. Genius. Strategy.~~
 - ~~Flawless~~
 - ~~Already?~~
-- Brilliant?
+- *Brilliant?*
 - ~~Brilliant.~~
 - ~~Back to back!~~
 - ~~Let others win!~~

@@ -32,12 +32,25 @@ async def on_message(message):
         messages = await db.get('adv_flawless')
         if messages.get(str(author),None) >= 8:
             await achieve('flawless',author)
+    #Great
+    greats = await db.get('adv_great')
+    if author in greats:
+        greats.pop(author)
+        await db.set('adv_great', greats)
 
+    
 
 async def bad_reaction(message):
     messages = await db.get("adv_flawless")
     messages.pop(str(message.author.id))
     await db.set('adv_flawless',messages)
+
+async def great_reaction(message):
+    author = message.author.id
+    if author in await db.get('adv_great'): 
+        await achieve('great', author)
+    else:
+        await db.add('adv_great', author)
 
 async def brilliant_reaction(message):
     await achieve('brilliant',message.author.id)

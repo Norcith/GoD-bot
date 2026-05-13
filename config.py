@@ -27,7 +27,8 @@ variables = {
     'win_streak'   :0,
     'hints'        :[],
     '24h_winners'  :[],
-    'adv_flawless' :{}
+    'adv_flawless' :{},
+    'adv_great'    :[]
              }
 
 rarities = ['🟢','🟡','🟠','🔵']
