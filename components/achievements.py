@@ -27,7 +27,7 @@ async def win(message):
 async def on_message(message):
     author = message.author.id
     #Flawless
-    if await db.get("hints") == []:
+    if await db.get("hints") != []:
         await db.add("adv_flawless",1,author)
         messages = await db.get('adv_flawless')
         if messages.get(str(author),None) >= 8:
