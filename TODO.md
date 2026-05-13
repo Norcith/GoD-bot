@@ -1,13 +1,19 @@
 # Notes:
 - Guesses ≠ Premoves
 
-## General:
-- Logs
+# FIXMEs
+
+# TESTs
+- Flawless
+- Collector
+
+# TODOs
+- Logging
 
 ## Achievements:
 - ~~Dreamcrusher~~
 - ~~Pure. Genius. Strategy.~~
-- ~~Flawless~~
+- **~~Flawless~~**
 - ~~Already?~~
 - Brilliant?
 - ~~Brilliant.~~
@@ -21,9 +27,9 @@
 - Trust the process.
 - Completionist
 - True Completionist
-- Collector
-- Collector+
-- Collector++
+- *Collector*
+- *Collector+*
+- *Collector++*
 - Those who forget history are doomed to repeat it
 - I am so lonely…
 - On point!
