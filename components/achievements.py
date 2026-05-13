@@ -21,7 +21,7 @@ async def win(message):
     if round_start:
         msg1 = datetime.datetime.fromisoformat(str(round_start)).replace(tzinfo=None)
         msg2 = message.created_at.replace(tzinfo=None)
-        if (msg2 - msg1) <= datetime.timedelta(minutes=1):
+        if (msg2 - msg1) <= datetime.timedelta(minutes=10):
             await achieve('already',message.author.id)
 
 async def on_message(message):
