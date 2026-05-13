@@ -4,7 +4,6 @@
 # FIXMEs
 
 # TESTs
-- Flawless
 - Collector
 
 # TODOs
@@ -13,11 +12,10 @@
 ## Achievements:
 - ~~Dreamcrusher~~
 - ~~Pure. Genius. Strategy.~~
-- **~~Flawless~~**
+- ~~Flawless~~
 - ~~Already?~~
 - Brilliant?
 - ~~Brilliant.~~
-- Special Guest!
 - ~~Back to back!~~
 - ~~Let others win!~~
 - Severely Damaged Target
@@ -35,3 +33,4 @@
 - On point!
 - Patience is key
 - Slow and steady…
+- (Special Guest!)
