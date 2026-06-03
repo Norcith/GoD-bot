@@ -1,7 +1,6 @@
 import nextcord, logging
-from logging import warning
 from nextcord.ext import commands
-from config import bot_token,channels
+from config import bot_token
 from bot import bot
 
 logging.basicConfig(level=19)
@@ -18,4 +17,5 @@ async def on_close():
     logging.warning("Bot offline")
 
 bot.load_extension("listeners")
+print(bot_token)
 bot.run(bot_token)
