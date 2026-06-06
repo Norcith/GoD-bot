@@ -17,5 +17,4 @@ async def on_close():
     logging.warning("Bot offline")
 
 bot.load_extension("listeners")
-print(bot_token)
 bot.run(bot_token)
