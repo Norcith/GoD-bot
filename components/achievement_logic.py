@@ -37,6 +37,10 @@ async def on_message(message):
     if author in greats:
         greats.pop(author)
         await db.set('adv_great', greats)
+        """FIXME:   File "/Users/auguste/Desktop/Repositories/You'll never knoooww/components/achievements.py", line 38, in on_message
+    greats.pop(author)
+    ~~~~~~~~~~^^^^^^^^
+IndexError: pop index out of range"""
 
     
 

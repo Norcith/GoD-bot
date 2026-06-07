@@ -1,9 +1,9 @@
 import nextcord
 from nextcord.ext import commands
 from config import channels, emojis, roles
-from components import host_utils,achievements,data_management
+from components import achievement_logic, host_utils,data_management
 from database.control import db
-
+from bot import bot
 
 class listeners(commands.Cog):
     def __init__(self, bot):
@@ -17,7 +17,7 @@ class listeners(commands.Cog):
                 await data_management.on_hint(message) #Cotains 'Already?' achievement
 
             else:   #Call on message achievements
-                await achievements.on_message(message)
+                await achievement_logic.on_message(message)
 
 
     @commands.Cog.listener()
@@ -30,23 +30,26 @@ class listeners(commands.Cog):
 
         if payload.channel_id == channels["guess"]:
             if payload.emoji.id in [emojis['inaccuracy']['id'],emojis['mistake']['id'],emojis['blunder']['id']]:    #Bad reaction achievements
-                await achievements.bad_reaction(message)
+                await achievement_logic.bad_reaction(message)
 
             if payload.emoji.id == emojis['brilliant']['id']: #Brilliant reaction achievements
-                await achievements.brilliant_reaction(message)
+                await achievement_logic.brilliant_reaction(message)
 
             if payload.emoji.id == emojis['great']['id']: #Great reaction achievements
-                await achievements.brilliant_reaction(message)
+                await achievement_logic.great_reaction(message)
 
             #Correct reaction achievements
             if payload.emoji.id == emojis["correct"]["id"]:
                 reaction = nextcord.utils.get(message.reactions, emoji__name=emojis["correct"]["name"])
                 if reaction and reaction.count == 1:
 
-                        await achievements.win(message) #On win achievements
+                        await achievement_logic.win(message) #On win achievements
                         await host_utils.unpin() #Unpin
                         await data_management.update_win(message) #Update win
 
+@bot.slash_command(name="achievement",description="Grant or revoke an achievement")
+async def achievement(interaction:nextcord.Interaction, user: nextcord.Member, achievement: nextcord.Role, revoke: bool = False):
+    await host_utils.achievement_manager(interaction, user, achievement, revoke)
 
 """     @nextcord.message_command(name="Mark wrong until here")
     async def test(self, interaction: nextcord.Interaction, message: nextcord.Message):
