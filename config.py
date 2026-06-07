@@ -20,7 +20,7 @@ emojis = {
     'mistake':      {'name':"Mistake", 'id':1500129453848793199},
     'blunder':      {'name':"Blunder", 'id':1500129408722141235}
     }
-roles = {'ping':1497268204714852544}
+roles = {'ping':1497268204714852544, 'host': 1502304039763710164}
 
 variables = {
     'last_winner'  :0,

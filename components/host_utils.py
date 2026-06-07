@@ -1,6 +1,7 @@
-from config import channels, emojis
+from config import channels, emojis, roles, achievements
 from bot import bot
 from database.control import db
+from components.data_management import addxp, calc_xp
 import nextcord,asyncio
 
 
@@ -19,6 +20,42 @@ async def unpin():
         except nextcord.NotFound:
             pass
     await asyncio.gather(*[fetch_and_unpin(h) for h in hints])
+ 
+
+async def achievement_manager(interaction, user, achievement, revoke):
+    author = await interaction.guild.fetch_member(interaction.user.id)
+    member = await interaction.guild.fetch_member(user.id)
+    role = achievement.id
+
+    if not nextcord.utils.get(author.roles, id=roles['host']):
+        await interaction.send(content="You do not have the required permissions to do this.", ephemeral=True)
+        return
+    adv = None
+    for i in achievements:
+        item = achievements[i]
+        if item['id'] == role:
+            adv = item
+            break
+    if adv is None:
+        await interaction.send(content="Not an achievement role.", ephemeral=True)
+        return
+    
+    if revoke:
+        if not nextcord.utils.get(member.roles, id=role):
+            await interaction.send(content="The member doesn't have this role!", ephemeral=True)
+            return
+        await member.remove_roles(nextcord.Object(role))
+        xp = adv['xp'] * -1
+        if xp != 0: await addxp(user.id, calc_xp(xp))
+    else:
+        if nextcord.utils.get(member.roles, id=role):
+            await interaction.send(content="The member already has this role!", ephemeral=True)
+            return
+        await member.add_roles(nextcord.Object(role))
+        xp = adv['xp']
+        if xp != 0: await addxp(user.id, calc_xp(xp))
+    
+    await interaction.send(content="Operation *should* have been completed succesfully", ephemeral=True)
 
 
 """ #TODO: Prevent reacing to "xx has pinned" messages
