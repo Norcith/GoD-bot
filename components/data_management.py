@@ -16,7 +16,10 @@ async def addxp(user:int, xp:int):
         ) as response:
             data = await response.json()
             if response.status != 200:
-               logging.error(f"addxp failed for {user}: {data}")
+               logging.error(f"xp operation failed for {user}: {data}")
+
+def calc_xp(xp): 
+    return xp * 1000
 
 async def achieve(achievement:str, user:int, isCollector:bool=False):
     achievement = achievements[achievement]
@@ -29,8 +32,8 @@ async def achieve(achievement:str, user:int, isCollector:bool=False):
     channel = await bot.fetch_channel(channels['announce'])
 
     if not nextcord.utils.get(member.roles, id=id):
-        await channel.send(f"<@{user}> got \'{achievement["label"]}\' {rarities[rarity]} " + (f"({xp}k)" if xp != 0 else ""))       
-        await addxp(user, xp*1000)
+        await channel.send(f"<@{user}> got \'{achievement['label']}\' {rarities[rarity]} " + (f"({xp}k)" if xp != 0 else ""))       
+        await addxp(user, calc_xp(xp))
         
         #'Collector' achievements
         if not isCollector:
