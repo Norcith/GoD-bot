@@ -2,6 +2,7 @@
 - Guesses ≠ Premoves
 
 # FIXMEs
+- Smth abt brillliants and index pops
 
 # TESTs
 - Collector
@@ -9,6 +10,9 @@
 
 # TODOs
 - Logging
+- MORE ERROR HANDLING
+- Add guess detection (turn message sent event into react event)
+- Leaderboad 
 
 ## Achievements:
 - ~~Dreamcrusher~~
