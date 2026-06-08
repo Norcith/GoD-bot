@@ -1,6 +1,6 @@
 from config import channels, emojis, roles, achievements
 from bot import bot
-from database.control import db
+from database.tables import db
 from components.data_management import addxp, calc_xp
 import nextcord,asyncio
 

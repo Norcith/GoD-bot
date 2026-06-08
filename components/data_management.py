@@ -1,7 +1,7 @@
 import aiohttp, logging, nextcord, datetime
 from config import guild_id,kiai_token,achievements,channels,rarities
 from bot import bot
-from database.control import db
+from database.tables import db
 
 
 async def addxp(user:int, xp:int):
