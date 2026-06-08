@@ -1,5 +1,7 @@
 # Notes:
 - Guesses ≠ Premoves
+- Guesse detection = Reactions ≠ Messages
+- **No user inputs in SQL f-strings**
 
 # FIXMEs
 - Smth abt brillliants and index pops
