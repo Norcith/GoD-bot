@@ -48,7 +48,10 @@ class listeners(commands.Cog):
                         await data_management.update_win(message) #Update win
 
 @bot.slash_command(name="achievement",description="Grant or revoke an achievement")
-async def achievement(interaction:nextcord.Interaction, user: nextcord.Member, achievement: nextcord.Role, revoke: bool = False):
+async def achievement(interaction:nextcord.Interaction, 
+                      user: nextcord.Member = nextcord.SlashOption(description="The user to grant the achievement to"), 
+                      achievement: nextcord.Role = nextcord.SlashOption(description="The achievement role to grant"), 
+                      revoke: bool = nextcord.SlashOption(description="Whether the achievement should be revoked instead of granted", default = False)):
     await host_utils.achievement_manager(interaction, user, achievement, revoke)
 
 """     @nextcord.message_command(name="Mark wrong until here")
