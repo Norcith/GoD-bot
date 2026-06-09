@@ -15,6 +15,8 @@
 - MORE ERROR HANDLING
 - Add guess detection (turn message sent event into react event)
 - Leaderboad 
+- Move achieve command with achieve function
+- Revert class'd database wrapper
 
 ## Achievements:
 - ~~Dreamcrusher~~
