@@ -1,4 +1,4 @@
-from database.tables import db
+from database.control import db
 from components.data_management import achieve
 import datetime 
 

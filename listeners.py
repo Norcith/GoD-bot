@@ -2,7 +2,7 @@ import nextcord
 from nextcord.ext import commands
 from config import channels, emojis, roles
 from components import achievement_logic, host_utils,data_management
-from database.tables import db
+from database.control import db
 from bot import bot
 
 class listeners(commands.Cog):
