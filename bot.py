@@ -1,7 +1,12 @@
-from nextcord.ext import commands
-import nextcord
+import discord
+from discord.ext import commands
 
-intents = nextcord.Intents.default()
+intents = discord.Intents.default()
+intents.reactions = True
 intents.members = True
 intents.message_content = True
-bot = commands.Bot(intents=intents)
+
+bot = commands.Bot(
+    intents=intents,
+    command_prefix="!"
+)
