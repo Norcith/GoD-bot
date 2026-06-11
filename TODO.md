@@ -9,6 +9,7 @@
 # TESTs
 - Collector
 - Brilliant?
+- Helper functions
 
 # TODOs
 - Logging
