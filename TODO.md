@@ -16,6 +16,7 @@
 - MORE ERROR HANDLING
 - Add guess detection (turn message sent event into react event)
 - Leaderboad 
+- Add pre-fetched channels to config
 
 ## Achievements:
 - ~~Dreamcrusher~~
