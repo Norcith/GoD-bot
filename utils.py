@@ -5,15 +5,17 @@ from config import channels, emojis
 from utils import *
 
 
-async def get_channel(channel_id: int) -> discord.abc.GuildChannel | None:
+async def get_channel(channel_id: int) -> discord.abc.GuildChannel | discord.Thread | None:
     channel = bot.get_channel(channel_id)
     if channel:
         return channel
     return await bot.fetch_channel(channel_id)
 
-async def get_message(channel: discord.abc.GuildChannel | int, message_id: int) -> discord.Message:
+async def get_message(channel: discord.abc.GuildChannel | int, message_id: int) -> discord.Message | None:
     if isinstance(channel, int):
         channel = await get_channel(channel)
+    if channel is None:
+        return
     return await channel.fetch_message(message_id)
 
 
