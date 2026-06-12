@@ -1,5 +1,9 @@
 import discord
+import logging
 from bot import bot
+from config import channels, emojis
+from utils.fetch_helpers import *
+
 
 async def get_channel(channel_id: int) -> discord.abc.GuildChannel | None:
     channel = bot.get_channel(channel_id)
@@ -10,4 +14,20 @@ async def get_channel(channel_id: int) -> discord.abc.GuildChannel | None:
 async def get_message(channel: discord.abc.GuildChannel | int, message_id: int) -> discord.Message:
     if isinstance(channel, int):
         channel = await get_channel(channel)
-    return await channel.fetch_message(channel)
+    return await channel.fetch_message(message_id)
+
+
+async def is_valid(payload: discord.RawReactionActionEvent) -> bool:
+    channel = channels['guess']
+    correct_id = emojis['correct']['id']
+
+    if payload.channel_id != channel:
+        return
+    if payload.emoji.id != correct_id:
+        return
+    message = await get_message(channel, payload.message_id)
+    #Get the count of the first occcurence of the correct emoji (0 in case of None)
+    reaction = next((r.count for r in message.reactions if r.emoji.id == correct_id), 0)
+    if  reaction == 1:
+        return True
+    return
