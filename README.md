@@ -1,3 +1,11 @@
+Refactor count: 6
+
+*This branch is for the port to discord.py and the refactoring of the refactored refactors. It'll be merged once the leaderboard and achieve commands are done. **No achievements for now.***
+
+I am too lazy to write a repo description for now and I don't even need to lmao I'm alone... In this- nah I'm too lazy to make a funny dramatic thing
+
+Anyways here's the actual contents of the file (this was a TODO file but it got renamed to README so I can seee it directly when I look at the repo's page for no reason)
+
 # Notes:
 - Guesses ≠ Premoves
 - Guesse detection = Reactions ≠ Messages
@@ -15,8 +23,7 @@
 - Logging
 - MORE ERROR HANDLING
 - Add guess detection (turn message sent event into react event)
-- Leaderboad 
-- Add pre-fetched channels to config
+- Leaderboad
 
 ## Achievements:
 - ~~Dreamcrusher~~
