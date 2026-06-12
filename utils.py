@@ -67,6 +67,3 @@ async def is_valid(
             return False
         
     return True
-
-
-async def achieve(role, user, )
