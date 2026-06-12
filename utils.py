@@ -1,23 +1,46 @@
 import discord
 import logging
 from bot import bot
-from config import channels, emojis
+from config import channels, guild_id
 from utils import *
 
+#################
+# GET FUNCTIONS #
+#################
 
-async def get_channel(channel_id: int) -> discord.abc.GuildChannel | discord.Thread | None:
+async def get_channel(channel_id) -> discord.abc.GuildChannel | discord.Thread | None:
     channel = bot.get_channel(channel_id)
     if channel:
         return channel
     return await bot.fetch_channel(channel_id)
 
-async def get_message(channel: discord.abc.GuildChannel | int, message_id: int) -> discord.Message | None:
+async def get_message(channel, message_id) -> discord.Message | None:
     if isinstance(channel, int):
         channel = await get_channel(channel)
     if channel is None:
         return
     return await channel.fetch_message(message_id)
 
+async def get_guild() -> discord.Guild | None:
+    guild = bot.get_guild(guild_id)
+    if guild:
+        return guild
+    return await bot.fetch_guild(guild_id)
+    
+async def get_user(user_id) -> discord.User | None:
+    user = bot.get_user(user_id)
+    if user:
+        return user
+    return await bot.fetch_user(user)
+
+async def get_member(user_id) -> discord.Member | None:
+    guild = await get_guild(guild)
+    member = guild.get_member(user_id)
+    if member: 
+        return member
+    return await guild.fetch_member(user_id)
+
+###################
 
 async def is_valid(
         payload: discord.RawReactionActionEvent,
@@ -35,7 +58,7 @@ async def is_valid(
     if correct_id is not None:
         if payload.emoji.id != correct_id:
             return False
-        
+
     if correct_count is not None:
         message = await get_message(payload.channel_id, payload.message_id)
         #Get the count of the first occcurence of the correct emoji (0 in case of None)
@@ -44,3 +67,6 @@ async def is_valid(
             return False
         
     return True
+
+
+async def achieve(role, user, )
