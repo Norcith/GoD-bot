@@ -2,7 +2,7 @@ import discord
 import logging
 from bot import bot
 from config import channels, emojis
-from utils.fetch_helpers import *
+from utils import *
 
 
 async def get_channel(channel_id: int) -> discord.abc.GuildChannel | None:
