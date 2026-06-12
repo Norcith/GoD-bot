@@ -1,4 +1,5 @@
 Refactor count: 6
+Apologies for the messy commit history
 
 *This branch is for the port to discord.py and the refactoring of the refactored refactors. It'll be merged once the leaderboard and achieve commands are done. **No achievements for now.***
 
