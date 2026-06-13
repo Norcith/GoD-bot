@@ -3,7 +3,7 @@ import logging
 from discord.ext import commands
 from discord import app_commands
 from utils import *
-from config import achievements_reverted, achievements, roles
+from config import *
 
 
 async def setup(bot):
@@ -13,6 +13,7 @@ class Achieve(commands.Cog):
 
     def __init__(self, bot: commands.bot):
         self.bot = bot
+        logging.info("Cog 'achievements' loaded.")
 
 
     @app_commands.command(

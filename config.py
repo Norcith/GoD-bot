@@ -6,6 +6,14 @@ bot_token = str(os.getenv('DISCORD_KEY'))
 kiai_token = str(os.getenv('KIAI_KEY'))
 
 guild_id = 1497267597631029329
+owner_id = 1165220639460818994
+
+ignore_cogs = 1
+cogs = [
+    "cogs.dev",
+    "cogs.achievements",
+    "cogs.leaderboard"
+]
 
 channels = {
     'guess':1497267598663090188,

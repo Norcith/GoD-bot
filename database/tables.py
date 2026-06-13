@@ -1,4 +1,4 @@
 from .control import Table
-from config import variables
+from config import *
 
 wins = Table("wins")    

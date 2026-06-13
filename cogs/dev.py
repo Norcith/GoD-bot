@@ -1,0 +1,51 @@
+import discord
+import logging
+from discord.ext import commands
+from discord import app_commands
+from config import *
+
+async def setup(bot):
+    await bot.add_cog(DevTools(bot))
+
+class DevTools(commands.Cog):
+
+    def __init__(self, bot):
+        self.bot = bot
+        logging.info("Cog 'dev' loaded.")
+
+    @app_commands.command(
+        name="dev",
+        description="Owner-only bot-related commands"
+    )
+    @app_commands.describe(
+        action="The action to run"
+    )
+    @app_commands.choices(
+        action=[
+            app_commands.Choice(name=name, value=value)
+            for name, value in app_commands_choices['dev'].items()
+        ]
+    )
+    async def dev(
+        self,
+        interaction: discord.Interaction,
+        action: str
+    ):  
+        if interaction.user.id != owner_id:
+            await interaction.response.send_message("❌ Missing permissions", ephemeral=True)
+            return
+        
+        match action:
+            case "reload":
+                success = True
+                logging.info("Reloading cogs")
+                for i in cogs[ignore_cogs:]:
+                    try:
+                        await self.bot.reload_extension(i)   
+                    except Exception as e:
+                        logging.warning(f"Failed to reload cog '{i}': {e}")
+                        success = False
+                await interaction.response.send_message("Reloaded cogs" if success else "Some cogs weren't reloaded", ephemeral=True)
+
+            case _:
+                await interaction.response.send_message("Unknown command", ephemeral=True)
