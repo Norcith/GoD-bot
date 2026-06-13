@@ -1,7 +1,8 @@
 import discord
 import logging
+import aiohttp
 from bot import bot
-from config import channels, guild_id
+from config import channels, guild_id, kiai_token
 from utils import *
 
 #################
@@ -34,7 +35,7 @@ async def get_user(user_id) -> discord.User | None:
     return await bot.fetch_user(user)
 
 async def get_member(user_id) -> discord.Member | None:
-    guild = await get_guild(guild)
+    guild = await get_guild()
     member = guild.get_member(user_id)
     if member: 
         return member
@@ -67,3 +68,16 @@ async def is_valid(
             return False
         
     return True
+
+async def addxp(user:int, xp:int):
+    async with bot.session.patch(
+        f"https://www.kiai.app/api/v2/{guild_id}/member/{user}/xp",
+        headers={
+            "authorization": kiai_token,
+            "Content-Type": "application/json"
+        },
+        json={"xp": xp}
+    ) as response:
+        data = await response.json()
+        if response.status != 200:
+           raise RuntimeError(data)

@@ -3,21 +3,6 @@ from config import guild_id,kiai_token,achievements,channels,rarities
 from bot import bot
 from database.control import db
 
-
-async def addxp(user:int, xp:int):
-    async with aiohttp.ClientSession() as session:
-        async with session.patch(
-            f"https://www.kiai.app/api/v2/{guild_id}/member/{user}/xp",
-            headers={
-                "authorization": kiai_token,
-                "Content-Type": "application/json"
-            },
-            json={"xp": xp}
-        ) as response:
-            data = await response.json()
-            if response.status != 200:
-               logging.error(f"xp operation failed for {user}: {data}")
-
 def calc_xp(xp): 
     return xp * 1000
 
