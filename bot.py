@@ -6,7 +6,4 @@ intents.reactions = True
 intents.members = True
 intents.message_content = True
 
-bot = commands.Bot(
-    intents=intents,
-    command_prefix="!"
-)
+bot = commands.Bot(intents=intents, command_prefix="!")

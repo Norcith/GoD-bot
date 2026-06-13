@@ -2,12 +2,9 @@ import discord
 import logging
 from discord.ext import commands
 from discord import app_commands
-from bot import bot
 from utils import *
 from config import achievements_reverted, achievements, roles
 
-def log(msg):
-    logging.log(19,msg)
 
 async def setup(bot):
     await bot.add_cog(Achieve(bot))
@@ -16,6 +13,7 @@ class Achieve(commands.Cog):
 
     def __init__(self, bot: commands.bot):
         self.bot = bot
+
 
     @app_commands.command(
         name="achievement",

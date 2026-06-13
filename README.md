@@ -18,14 +18,10 @@ Anyways here's the actual contents of the file (this was a TODO file but it got 
 # TESTs
 - Collector
 - Brilliant?
-- Helper functions
+- Achievement functions
 
 # TODOs
-CACHE THINGS
 REVERT REVERTION OF WRAPPER
- 
-- Logging
-- MORE ERROR HANDLING
 - Add guess detection (turn message sent event into react event)
 - Leaderboad
 
