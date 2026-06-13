@@ -22,7 +22,7 @@ async def unpin():
     await asyncio.gather(*[fetch_and_unpin(h) for h in hints])
  
 
-async def achievement_manager(interaction, user, achievement, revoke):
+""" async def achievement_manager(interaction, user, achievement, revoke):
     author = await interaction.guild.fetch_member(interaction.user.id)
     member = await interaction.guild.fetch_member(user.id)
     role = achievement.id
@@ -55,7 +55,7 @@ async def achievement_manager(interaction, user, achievement, revoke):
         xp = adv['xp']
         if xp != 0: await addxp(user.id, calc_xp(xp))
     
-    await interaction.send(content="Operation *should* have been completed succesfully", ephemeral=True)
+    await interaction.send(content="Operation *should* have been completed succesfully", ephemeral=True) """
 
 
 """ #TODO: Prevent reacing to "xx has pinned" messages

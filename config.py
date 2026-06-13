@@ -42,3 +42,9 @@ achievements = {
     'backtoback': {'label':"Back to back!",'xp':10,'id':1500514953902293013,'rarity':1},
     'backtobacktoback': {'label':"Let others win!",'xp':20,'id':1500514978493370480,'rarity':2},
 }
+
+#####################
+# DYNAMIC VARIABLES #
+#####################
+
+achievements_reverted = dict((achievements[i]['id'], i) for i in achievements)
