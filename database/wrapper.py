@@ -25,6 +25,9 @@ class Table:
             row = await cursor.fetchone()
         return json.loads(row[0]) if row else default
     
-    async def dump(self):
-        async with self.conn.execute(f"SELECT key, value FROM {self.name}") as cursor:
-            return dict(await cursor.fetchall())
+
+
+async def dump(self):
+    async with self.conn.execute(f"SELECT key, value FROM {self.name}") as cursor:
+        rows = await cursor.fetchall()
+        return {k: json.loads(v) for k, v in rows}
