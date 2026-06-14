@@ -2,8 +2,8 @@ import logging
 import aiohttp
 from config import *
 from bot import bot
-from database.control import init as init_db
-from database.tables import wins as db_wins
+from database.tables import init as init_db
+
 
 @bot.event
 async def on_ready():
@@ -20,7 +20,6 @@ async def setup_hook():
     logging.addLevelName(19, "P-DEBUG")
 
     await init_db()
-    await db_wins.init()
 
     bot.session = aiohttp.ClientSession()
 
