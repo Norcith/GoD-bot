@@ -27,5 +27,4 @@ class Table:
     
     async def dump(self):
         async with self.conn.execute(f"SELECT key, value FROM {self.name}") as cursor:
-            rows = dict(await cursor.fetchall())
-            print(rows)
+            return dict(await cursor.fetchall())
