@@ -1,6 +1,7 @@
+import discord
 import logging
 import aiohttp
-from config import *
+import config
 from bot import bot
 from database.tables import init as init_db
 
@@ -9,11 +10,11 @@ from database.tables import init as init_db
 async def on_ready():
     logging.info("Bot online")
 
-@bot.event
+""" @bot.event
 async def close():
     await bot.session.close()
-    logging.warning("Bot offline")
-    
+    logging.warning("Bot offline") """
+
 @bot.event
 async def setup_hook():
     logging.basicConfig(level=19)
@@ -23,10 +24,11 @@ async def setup_hook():
 
     bot.session = aiohttp.ClientSession()
 
-    for i in  cogs:
+    for i in config.cogs:
         await bot.load_extension(i)
-    """ bot.tree.clear_commands(guild=discord.Object(guild_id))
-    await bot.tree.sync() """
-    await bot.tree.sync(guild=discord.Object(guild_id))
 
-bot.run(bot_token)
+    bot.tree.clear_commands(guild=discord.Object(config.guild_id))
+    await bot.tree.sync()
+    #await bot.tree.sync(guild=discord.Object(config.guild_id))
+
+bot.run(config.bot_token)

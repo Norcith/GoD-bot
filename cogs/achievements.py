@@ -1,9 +1,9 @@
 import discord
 import logging
+import utils
+import config
 from discord.ext import commands
 from discord import app_commands
-from utils import *
-from config import *
 
 
 async def setup(bot):
@@ -25,7 +25,7 @@ class Achieve(commands.Cog):
         achievement="The achievement in question",
         revoke="Whether to revoke the achievement or not"
     )
-    async def achieve(
+    async def achievement(
         self,
         interaction: discord.Interaction,
         member: discord.Member,
@@ -34,13 +34,6 @@ class Achieve(commands.Cog):
     ):
         await interaction.response.defer(ephemeral=True)
 
-        ERROR_MESSAGE = """
-            This may be caused by:
-            - Missing permissions
-            - The requested user or role no longer exists
-            - Rate limitting (try again in a few minutes)
-            - A discord internal error
-        """
         async def handle_error(type):
             error_header = "❌ An error occured."
             if type == 'role':
@@ -49,45 +42,45 @@ class Achieve(commands.Cog):
                 f"{type} update failed (manual achieve) | user={member.id} role={achievement.id} xp={xp} revoke={revoke}",
                 exc_info=True
             )
-            await interaction.followup.send(error_header + ERROR_MESSAGE, ephemeral=True)
+            await interaction.followup.send(error_header + config.error_message, ephemeral=True)
 
         #Check - Permission
-        if discord.utils.get(interaction.user.roles, id=roles['host']) is None:
+        if discord.utils.get(interaction.user.roles, id=config.roles['host']) is None:
             await interaction.followup.send("❌ Missing permissions", ephemeral=True)
             return
         #Check - Valid role
         try:
-            xp = achievements[achievements_reverted[achievement.id]]['xp']
+            xp = config.achievements[config.achievements_reverted[achievement.id]]['xp']
         except KeyError:
-            await interaction.followup.send(f"❌ Not a valid achievement role", ephemeral=True)
+            await interaction.followup.send("❌ Not a valid achievement role", ephemeral=True)
             return
 
         if revoke:
             if discord.utils.get(member.roles, id=achievement.id) is None:
-                await interaction.followup.send(f"❌ The user doesn't have this role", ephemeral=True)
+                await interaction.followup.send("❌ The user doesn't have this role", ephemeral=True)
                 return
             try:
-                await addxp(member.id, xp*-1000)
+                await utils.addxp(member.id, xp*-1000)
             except RuntimeError:
                 await handle_error('xp')
                 return
             try:
                 await member.remove_roles(achievement)
-            except discord.HTTPException:
+            except (discord.HTTPException, discord.Forbidden):
                 await handle_error('role')
                 return
         else:
             if discord.utils.get(member.roles, id=achievement.id) is not None:
-                await interaction.followup.send(f"❌ The user already has this role", ephemeral=True)
+                await interaction.followup.send("❌ The user already has this role", ephemeral=True)
                 return
             try:
-                await addxp(member.id, xp*1000)
+                await utils.addxp(member.id, xp*1000)
             except RuntimeError:
                 await handle_error('xp')
                 return
             try:
                 await member.add_roles(achievement)
-            except discord.HTTPException:
+            except (discord.HTTPException, discord.Forbidden):
                 await handle_error('role')
                 return
-        interaction.followup.send("Operation completed successfully")
+        await interaction.followup.send("Operation completed successfully")
