@@ -66,8 +66,39 @@ achievements = {
     'backtobacktoback': {'label':"Let others win!",'xp':20,'id':1500514978493370480,'rarity':2},
 }
 
+#TODO: Convert winroles to single dict
+win_xp = 10000
+winroles = {
+1:1502303646724001983,
+2:1502303475470696539,
+3:1502303501114675380,
+5:1502303524938059918,
+8:1502303549894299800,
+10:1502303570794516631,
+15:1515424162154287206,
+20:1515424198099472455,
+25:1515424231712883041,
+30:1515424319419715655,
+40:1515424350642114620,
+50:1515424370338828419,
+75:1515424404966871100,
+100:1515424433408446535
+}
+
+
+
 #####################
 # DYNAMIC VARIABLES #
 #####################
 
 achievements_reverted = dict((achievements[i]['id'], i) for i in achievements)
+
+winrole_tresholds = [i for i in winroles]
+
+error_message = """
+This may be caused by:
+- Missing permissions
+- The requested user or role no longer exists
+- Rate limitting (try again in a few minutes)
+- A discord internal error
+                """
