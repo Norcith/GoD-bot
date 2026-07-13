@@ -12,8 +12,9 @@ owner_id = 1165220639460818994
 ignore_cogs = 1
 cogs = [
     "cogs.dev",
-    "cogs.achievements",
-    "cogs.leaderboard"
+#    "cogs.achievements",
+    "cogs.achievement_commands",
+    "cogs.wins"
 ]
 
 app_commands_choices = {
@@ -50,7 +51,7 @@ emojis = {
     }
 
 roles = {
-    'ping':1497268204714852544,
+    'ping': 1497268204714852544,
     'host': 1502304039763710164
     }
 

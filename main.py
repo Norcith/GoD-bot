@@ -17,8 +17,8 @@ async def close():
 
 @bot.event
 async def setup_hook():
-    logging.basicConfig(level=19)
-    logging.addLevelName(19, "P-DEBUG")
+    logging.basicConfig(level=15)
+    logging.addLevelName(15, "P-DEBUG")
 
     await init_db()
 
@@ -30,5 +30,6 @@ async def setup_hook():
     bot.tree.clear_commands(guild=discord.Object(config.guild_id))
     await bot.tree.sync()
     #await bot.tree.sync(guild=discord.Object(config.guild_id))
+    logging.info("Commands synced")
 
 bot.run(config.bot_token)

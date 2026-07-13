@@ -2,7 +2,7 @@ import discord
 import logging
 from discord.ext import commands
 from discord import app_commands
-from config import *
+import config
 
 async def setup(bot):
     await bot.add_cog(DevTools(bot))
@@ -23,25 +23,25 @@ class DevTools(commands.Cog):
     @app_commands.choices(
         action=[
             app_commands.Choice(name=name, value=value)
-            for name, value in app_commands_choices['dev'].items()
+            for name, value in config.app_commands_choices['dev'].items()
         ]
     )
     async def dev(
         self,
         interaction: discord.Interaction,
         action: str
-    ):  
-        if interaction.user.id != owner_id:
+    ):
+        if interaction.user.id != config.owner_id:
             await interaction.response.send_message("❌ Missing permissions", ephemeral=True)
             return
-        
+
         match action:
             case "reload":
                 success = True
                 logging.info("Reloading cogs")
-                for i in cogs[ignore_cogs:]:
+                for i in config.cogs[config.ignore_cogs:]:
                     try:
-                        await self.bot.reload_extension(i)   
+                        await self.bot.reload_extension(i)
                     except Exception as e:
                         logging.warning(f"Failed to reload cog '{i}': {e}")
                         success = False

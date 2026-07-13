@@ -1,5 +1,6 @@
 import os
 import aiosqlite
+import config
 from .wrapper import Table
 
 conn = None
@@ -14,7 +15,9 @@ async def init():
     DB_PATH = os.path.join(os.path.dirname(__file__), "bot.db")
     conn = await aiosqlite.connect(DB_PATH)
 
-    wins = Table(conn, "wins")
     support = Table(conn, "main")
-    await wins.init()
+    wins = Table(conn, "wins")
+    advancements = Table(conn, "advancements", config.table_defaults['advancements'])
     await support.init()
+    await wins.init()
+    await advancements.init()

@@ -4,25 +4,27 @@ Refactor counter: 7
 This branch is for the port to discord.py and the refactoring of the refactored refactors. It'll be merged once the leaderboard and achieve commands are done. No achievements for now.
 I am too lazy to write a repo description for now and I don't even need to
 
-This is actually a TODO file past this
 ---
 
 # Notes:
 - Guesses ≠ Premoves
-- Guesse detection = Reactions ≠ Messages
+- Guess detection = Reactions ≠ Messages
 - **No user inputs in SQL f-strings**
-- Config and tables without *from*
+- Use Messageables when possible
 
 # FIXMEs
+- Bot close
+- Interaction sync problem
 
 # TESTs
 
 # TODOs
+- Add hint unpin
 - Add popping of db if wins is <=0
 - Add if_role util function
 - Make config reloadable
-- Fix bot close
-    - Add dev command back
+- Add stop dev command back
+- Proper logging
 
 ## Achievements:
 - Dreamcrusher
