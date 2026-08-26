@@ -11,56 +11,84 @@ from bot import bot
 
 
 async def get_channel(
-    channel_id,
+    channel_id: int,
 ) -> discord.abc.GuildChannel | discord.Thread | discord.abc.PrivateChannel | None:
     channel = bot.get_channel(channel_id)
-    if channel:
+    if channel is not None:
         return channel
-    output = await bot.fetch_channel(channel_id)
-    return output
+
+    try:
+        return await bot.fetch_channel(channel_id)
+    except discord.NotFound:
+        return None
 
 
-async def get_message(channel, message_id) -> discord.Message | None:
+async def get_message(
+    channel: int | discord.abc.Messageable,
+    message_id: int,
+) -> discord.Message | None:
     if isinstance(channel, int):
         channel = await get_channel(channel)
+
     if channel is None:
-        return
-    output = await channel.fetch_message(message_id)
-    return output
+        return None
+
+    try:
+        return await channel.fetch_message(message_id)
+    except discord.NotFound:
+        return None
 
 
 async def get_guild() -> discord.Guild | None:
     guild = bot.get_guild(config.guild_id)
-    if guild:
+    if guild is not None:
         return guild
-    output = await bot.fetch_guild(config.guild_id)
-    return output
+
+    try:
+        return await bot.fetch_guild(config.guild_id)
+    except discord.NotFound:
+        return None
 
 
-async def get_user(user_id) -> discord.User | None:
+async def get_user(user_id: int) -> discord.User | None:
     user = bot.get_user(user_id)
-    if user:
+    if user is not None:
         return user
-    output = await bot.fetch_user(user_id)
-    return output
+
+    try:
+        return await bot.fetch_user(user_id)
+    except discord.NotFound:
+        return None
 
 
-async def get_member(user_id) -> discord.Member | None:
+async def get_member(user_id: int) -> discord.Member | None:
     guild = await get_guild()
+    if guild is None:
+        return None
+
     member = guild.get_member(user_id)
-    if member:
+    if member is not None:
         return member
-    output = await guild.fetch_member(user_id)
-    return output
+
+    try:
+        return await guild.fetch_member(user_id)
+    except discord.NotFound:
+        return None
 
 
-async def get_role(role_id) -> discord.Role | None:
+async def get_role(role_id: int) -> discord.Role | None:
     guild = await get_guild()
-    member = guild.get_role(role_id)
-    if member:
-        return member
-    output = await guild.fetch_role(role_id)
-    return output
+    if guild is None:
+        return None
+
+    role = guild.get_role(role_id)
+    if role is not None:
+        return role
+
+    try:
+        return await guild.fetch_role(role_id)
+    except discord.NotFound:
+        return None
 
 
 ###################
