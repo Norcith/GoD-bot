@@ -4,6 +4,14 @@ import utils
 import config
 from discord.ext import commands
 from discord import app_commands
+import logging
+
+import discord
+from discord import app_commands
+from discord.ext import commands
+
+import config
+import utils
 
 
 async def setup(bot):
@@ -11,6 +19,8 @@ async def setup(bot):
 
 class Achieve(commands.Cog):
 
+
+class Achieve(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
         logging.info("Cog 'achievements' loaded.")
@@ -36,21 +46,23 @@ class Achieve(commands.Cog):
 
         async def handle_error(type):
             error_header = "❌ An error occured."
-            if type == 'role':
+            if type == "role":
                 error_header = "⚠️ The XP has been updated but the role hasn't."
             logging.error(
                 f"{type} update failed (manual achieve) | user={member.id} role={achievement.id} xp={xp} revoke={revoke}",
-                exc_info=True
+                exc_info=True,  # noqa LOG014
             )
-            await interaction.followup.send(error_header + config.error_message, ephemeral=True)
+            await interaction.followup.send(
+                error_header + config.error_message, ephemeral=True
+            )
 
-        #Check - Permission
-        if discord.utils.get(interaction.user.roles, id=config.roles['host']) is None:
+        # Check - Permission
+        if discord.utils.get(interaction.user.roles, id=config.roles["host"]) is None:
             await interaction.followup.send("❌ Missing permissions", ephemeral=True)
             return
-        #Check - Valid role
+        # Check - Valid role
         try:
-            xp = config.achievements[config.achievements_reverted[achievement.id]]['xp']
+            xp = config.achievements[config.achievements_reverted[achievement.id]]["xp"]
         except KeyError:
             await interaction.followup.send("❌ Not a valid achievement role", ephemeral=True)
             return
@@ -60,27 +72,27 @@ class Achieve(commands.Cog):
                 await interaction.followup.send("❌ The user doesn't have this role", ephemeral=True)
                 return
             try:
-                await utils.addxp(member.id, xp*-1000)
+                await utils.addxp(member.id, xp * -1000)
             except RuntimeError:
-                await handle_error('xp')
+                await handle_error("xp")
                 return
             try:
                 await member.remove_roles(achievement)
             except (discord.HTTPException, discord.Forbidden):
-                await handle_error('role')
+                await handle_error("role")
                 return
         else:
             if discord.utils.get(member.roles, id=achievement.id) is not None:
                 await interaction.followup.send("❌ The user already has this role", ephemeral=True)
                 return
             try:
-                await utils.addxp(member.id, xp*1000)
+                await utils.addxp(member.id, xp * 1000)
             except RuntimeError:
-                await handle_error('xp')
+                await handle_error("xp")
                 return
             try:
                 await member.add_roles(achievement)
             except (discord.HTTPException, discord.Forbidden):
-                await handle_error('role')
+                await handle_error("role")
                 return
         await interaction.followup.send("Operation completed successfully")

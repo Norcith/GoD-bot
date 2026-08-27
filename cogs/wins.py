@@ -1,12 +1,18 @@
+# Win-related commands (shared helpers)
+# Leaderboard generation, win commands and hint pin/unpin
+
 import logging
-import config
+
 import discord
 from discord import app_commands
 from discord.ext import commands
-import utils
-from utils import log
-from bot import bot
+
+import config
 import database.tables as db
+import utils
+from bot import bot
+from utils import log  # noqa: L401, RUF100
+
 
 def get_win_treshold(win_count: int, thresholds: list[int]) -> int:
     """
@@ -14,16 +20,86 @@ def get_win_treshold(win_count: int, thresholds: list[int]) -> int:
     """
     result = 0
     for i, treshold in enumerate(thresholds):
-        if win_count >=treshold:
+        if win_count >= treshold:
             result = i
     return result
 
 
-class LeaderBoardView(discord.ui.LayoutView):
+async def perform_updates(
+    interaction: discord.Interaction | None, member: discord.Member, amount: int
+) -> tuple[bool, str]:
+    add = amount >= 0
+    if interaction and (
+        discord.utils.get(interaction.user.roles, id=config.roles["host"]) is None
+    ):
+        return True, "❌ Missing permissions"
 
+    wins = await db.wins.get(member.id, default=0)
+    wins += amount
+
+    thresholds = sorted(config.winroles.keys())  # All win roles counts
+    idx = get_win_treshold(wins, thresholds)  # Max role the user has
+    current_roles = {role.id for role in member.roles}  # Current roles
+    desired_roles = set(config.winroles.values())  # All role ids
+
+    wanted_roles = desired_roles & current_roles  # Filtered roles
+
+    tresholds_add = thresholds[: idx + 1]  # Roles above the user's target
+    tresholds_remove = thresholds[idx + 1 :]  # Roles under the user's target
+
+    ids_add = {config.winroles.get(t) for t in tresholds_add}  # Ids of roles to add
+    ids_remove = {
+        config.winroles.get(t) for t in tresholds_remove
+    }  # Ids of roles to remove
+
+    intersect_add = list(ids_add - wanted_roles)
+    intersect_remove = list(ids_remove & wanted_roles)
+
+    error = []
+
+    try:
+        objs_add = []
+        objs_remove = []
+        for t in intersect_add:
+            if t is not None:
+                objs_add.append(discord.Object(t))
+        for t in intersect_remove:
+            if t is not None:
+                objs_remove.append(discord.Object(t))
+
+        await member.add_roles(*objs_add)
+        await member.remove_roles(*objs_remove)
+
+    except (discord.HTTPException, discord.Forbidden):
+        error.append("- The win roles haven't been updated\n")
+
+    try:
+        if add:
+            await utils.addxp(member.id, config.win_xp)
+        else:
+            await utils.addxp(member.id, -config.win_xp)
+    except (discord.HTTPException, discord.Forbidden):
+        error.append("- The xp hasn't been updated\n")
+
+    await db.wins.set(member.id, wins)
+
+    is_error = error != []
+    if is_error:
+        output = (
+            "⚠️ The following error(s) occured:\n"
+            + "".join(error)
+            + "The rest has been updated successfully. The leaderboard will still show the correct win count on its next update.\n"
+            + config.error_message
+        )
+    else:
+        output = "Operation completed successfully"
+
+    return is_error, output
+
+
+class LeaderBoardView(discord.ui.LayoutView):
     def __init__(self, loading: bool, ids: dict | None = None):
         super().__init__()
-
 
         self.ids = ids
         if loading:
@@ -31,7 +107,6 @@ class LeaderBoardView(discord.ui.LayoutView):
         else:
             self.add_item(self.build_header())
             self.add_item(self.build_body())
-
 
     def build_loading(self) -> discord.ui.TextDisplay:
         return discord.ui.TextDisplay("> Loading leaderboard...")
@@ -73,37 +148,30 @@ class LeaderBoardView(discord.ui.LayoutView):
         return discord.ui.Container(*body)
 
 
-
-async def setup(bot):
-    await bot.add_cog(Leaderboard(bot))
-
 class Leaderboard(commands.Cog):
-
     def __init__(self, bot):
         self.bot = bot
         logging.info("Cog 'leaderboard' loaded.")
 
-
     @app_commands.command(
-        name = "update_leaderboard",
-        description="Referesh or resend the leaderboard in the configured channel"
+        name="update_leaderboard",
+        description="Referesh or resend the leaderboard in the configured channel",
     )
-    async def reload_leaderboard(
-        self,
-        interaction: discord.Interaction
-    ):
+    async def reload_leaderboard(self, interaction: discord.Interaction):
         await interaction.response.defer(ephemeral=True)
-        if discord.utils.get(interaction.user.roles, id=config.roles['host']) is None:
+        if discord.utils.get(interaction.user.roles, id=config.roles["host"]) is None:
             await interaction.followup.send("❌ Missing permissions", ephemeral=True)
             return
 
         try:
-            channel = await utils.get_channel(config.channels['leaderboard'])
+            channel = await utils.get_channel(config.channels["leaderboard"])
             try:
-                message_id = await db.support.get("leaderboard.leaderboard_id", default=0)
-                message = await  utils.get_message(channel, message_id)
-            except (discord.NotFound or discord.HTTPException):
-                view=LeaderBoardView(True)
+                message_id = await db.support.get(
+                    "leaderboard.leaderboard_id", default=0
+                )
+                message = await utils.get_message(channel, message_id)
+            except (discord.NotFound, discord.HTTPException):
+                view = LeaderBoardView(True)
                 message = await channel.send(view=view)
                 await db.support.set("leaderboard.leaderboard_id", message.id)
 
@@ -117,18 +185,17 @@ class Leaderboard(commands.Cog):
             await interaction.followup.send("❌ An error occurred", ephemeral=True)
 
 
-    win = app_commands.Group(
-            name= "wins",
-            description= "View or edit a user's wins"
-        )
+class Win_commands(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+        logging.info("Cog 'win_commands' loaded.")
+
+    win = app_commands.Group(name="wins", description="View or edit a user's wins")
 
     @win.command(
-        name= "get",
-        description= "Query a user's win count. No permissions required"
+        name="get", description="Query a user's win count. No permissions required"
     )
-    @app_commands.describe(
-        user= "The user to query the wins from"
-    )
+    @app_commands.describe(user="The user to query the wins from")
     async def win_query(
         self,
         interaction: discord.Interaction,
@@ -138,14 +205,13 @@ class Leaderboard(commands.Cog):
             target = interaction.user
         else:
             target = user
-        ephemeral = not interaction.channel or interaction.channel.id != config.channels['commands']
-        count = await db.wins.get(target.id, default=0)
-        await interaction.response.send_message(f"{target.display_name} has **{count}** registered {'win' if count == 1 else 'wins'}", ephemeral=ephemeral)
 
-    @win.command(
-        name= "change",
-        description= "Add or remove wins from a user"
-    )
+        count = await db.wins.get(target.id, default=0)
+        await interaction.response.send_message(
+            f"{target.display_name} has **{count}** registered {'win' if count == 1 else 'wins'}",
+        )
+
+    @win.command(name="change", description="Add or remove wins from a user")
     @app_commands.describe(
         member= "The user to add/remove the wins from",
         amount= "The amount of wins to add. Defaults to 1. Can be negative"
@@ -177,24 +243,30 @@ class Leaderboard(commands.Cog):
         await interaction.response.defer(ephemeral=True)
         current_amount = await db.wins.get(member.id, default=0)
         calculated_amount = amount - current_amount
-        send = await self._perform_updates(interaction, member, calculated_amount)
+        send = await perform_updates(interaction, member, calculated_amount)
         await interaction.followup.send(send[1], ephemeral=True)
 
 
-    @commands.Cog.listener()
-    async def on_raw_reaction_add(
-        self,
-        payload: discord.RawReactionActionEvent
-    ):
-        if await utils.is_valid(payload, config.emojis['correct']['id']):
-            await self._update_winner()
-            await self._unpin_hints()
+class Hint_pinning(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+        logging.info("Cog 'hint_pinning' loaded.")
 
-    @staticmethod
-    async def _update_winner():
-        send = await self._perform_updates(None, payload.member, 1)
+    @commands.Cog.listener()
+    async def on_message(self, message: discord.Message):
+
+        if message.channel.id == config.channels["guess"] and any(
+            role.id == config.roles["ping"] for role in message.role_mentions
+        ):
+            await message.pin()
+            pins = await db.support.get("pinned_messages", default=[])
+            pins.append(message.id)
+            await db.support.set("pinned_messages", pins)
+
+    async def _update_winner(self, member: discord.Member):
+        send = await perform_updates(None, member, 1)
         if send[0]:
-            messageable_ = bot.get_partial_messageable(config.channels['log'])
+            messageable_ = bot.get_partial_messageable(config.channels["log"])
             await messageable_.send(
                 "There was a problem while automatically updating the winner's stats, please read bellow:\n"
                 + send[1]
@@ -202,92 +274,25 @@ class Leaderboard(commands.Cog):
 
     @staticmethod
     async def _unpin_hints():
-        channel = utils.get_channel(config.channels['guess'])
-        messages = db.support.get('pinned_messages', default=[])
+        channel = await utils.get_channel(config.channels["guess"])
+        messages = await db.support.get("pinned_messages", default=[])
+        assert isinstance(messages, list)
         for i in messages:
-            msg = utils.get_message(channel, i)
-            msg.unpin()
+            msg = await utils.get_message(channel, i)
+            if msg:
+                await msg.unpin()
+        await db.support.set("pinned_messages", [])
+        # except (discord.NotFound, discord.HTTPException):
+        #    pass
 
     @commands.Cog.listener()
-    async def on_message(
-        self,
-        message: discord.Message
-    ):
-        log("Message received")
-        if message.channel.id == config.channels['guess']:
-            log("Correct channel")
-            if config.roles['ping'] in [i.id for i in message.role_mentions]:
-                log("Has ping")
-                await message.pin()
-                pins = await db.support.get('pinned_messages', default=[])
-                pins.append(message.id)
-                await db.support.set('pinned_messages', pins)
-
-    @staticmethod
-    async def _perform_updates(interaction: discord.Interaction | None, member: discord.Member, amount: int) -> tuple[bool, str]:
-        add = amount >= 0
-        if interaction:
-            if discord.utils.get(interaction.user.roles, id=config.roles['host']) is None:
-                return True, "❌ Missing permissions"
+    async def on_raw_reaction_add(self, payload: discord.RawReactionActionEvent):
+        if await utils.is_valid(payload, config.emojis["correct"]["id"]):
+            await self._update_winner(payload.member)
+            await self._unpin_hints()
 
 
-        wins = await db.wins.get(member.id, default=0)
-        wins += amount
-
-        thresholds = sorted(config.winroles.keys()) #All win roles counts
-        idx = get_win_treshold(wins, thresholds) #Max role the user has
-        current_roles = {role.id for role in member.roles} #Current roles
-        desired_roles = set(config.winroles.values()) #All role ids
-
-        wanted_roles = desired_roles & current_roles #Filtered roles
-
-        tresholds_add = thresholds[:idx + 1] #Roles above the user's target
-        tresholds_remove = thresholds[idx + 1:] #Roles under the user's target
-
-        ids_add = set(config.winroles.get(t) for t in tresholds_add) #Ids of roles to add
-        ids_remove = set(config.winroles.get(t) for t in tresholds_remove) #Ids of roles to remove
-
-        intersect_add = list(ids_add - wanted_roles)
-        intersect_remove = list(ids_remove & wanted_roles)
-
-        error = []
-
-        try:
-            objs_add = []
-            objs_remove = []
-            for t in intersect_add:
-                if t is not None:
-                    objs_add.append(discord.Object(t))
-            for t in intersect_remove:
-                if t is not None:
-                    objs_remove.append(discord.Object(t))
-
-
-            await member.add_roles(*objs_add)
-            await member.remove_roles(*objs_remove)
-
-        except (discord.HTTPException, discord.Forbidden):
-            error.append("- The win roles haven't been updated\n")
-
-        try:
-            if add:
-                await  utils.addxp(member.id, config.win_xp)
-            else:
-                await  utils.addxp(member.id, -config.win_xp)
-        except (discord.HTTPException, discord.Forbidden):
-            error.append("- The xp hasn't been updated\n")
-
-        await db.wins.set(member.id, wins)
-
-        is_error = (error != [])
-        if is_error:
-            output = (
-                "⚠️ The following error(s) occured:\n"
-                + "".join(error)
-                + "The rest has been updated successfully. The leaderboard will still show the correct win count on its next update.\n"
-                + config.error_message
-            )
-        else:
-            output = "Operation completed successfully"
-
-        return is_error, output
+async def setup(bot):
+    await bot.add_cog(Leaderboard(bot))
+    await bot.add_cog(Win_commands(bot))
+    await bot.add_cog(Hint_pinning(bot))
