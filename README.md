@@ -7,6 +7,7 @@ I am too lazy to write a repo description for now and I don't even need to
 ---
 
 # Notes:
+**DO NOT DELETE THE DISCORD-PY BRANCH** (Idk if main is the correct one yet)
 - Guesses ≠ Premoves
 - Guess detection = Reactions ≠ Messages
 - **No user inputs in SQL f-strings**
@@ -19,7 +20,6 @@ I am too lazy to write a repo description for now and I don't even need to
 # TESTs
 
 # TODOs
-- Add hint unpin
 - Add popping of db if wins is <=0
 - Add if_role util function
 - Make config reloadable
