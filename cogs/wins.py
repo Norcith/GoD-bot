@@ -232,7 +232,7 @@ class Win_commands(commands.Cog):
         amount: app_commands.Range[int, -100, 100] = 1
     ):
         await interaction.response.defer(ephemeral=True)
-        send = await self._perform_updates(interaction, member, amount)
+        send = await perform_updates(interaction, member, amount)
         await interaction.followup.send(send[1], ephemeral=True)
 
     @win.command(name="set", description="Set a user's wins to a number.")
