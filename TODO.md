@@ -6,16 +6,17 @@
 - Use Messageables when possible
 
 # FIXMEs
+- Database generation not wokring
 - Bot close
-- Interaction sync problem
+- (Interaction sync problem)
 
 # TESTs
 
 # TODOs
-- Add skipping of leaderboard if wins is <=0
-- Add if_role util function
 - Add better type inferring when pulling from db
+- Add skipping of leaderboard if wins is <=0
 - Proper logging
+- Add if_role util function
 - Add stop dev command back
 - Make config reloadable
 
