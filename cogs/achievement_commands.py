@@ -11,8 +11,6 @@ import utils
 async def setup(bot):
     await bot.add_cog(Achieve(bot))
 
-class Achieve(commands.Cog):
-
 
 class Achieve(commands.Cog):
     def __init__(self, bot):
