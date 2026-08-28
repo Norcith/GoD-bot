@@ -1,6 +1,9 @@
 import logging
-from bot import bot
+
+import discord
+
 import config
+from bot import bot
 
 #################
 # GET FUNCTIONS #
@@ -93,10 +96,10 @@ async def get_role(role_id: int) -> discord.Role | None:
 
 
 async def is_valid(
-        payload: discord.RawReactionActionEvent,
-        correct_id: int | None,
-        correct_channel: int | None = config.channels['guess'],
-        correct_count: int | None = 1
+    payload: discord.RawReactionActionEvent,
+    correct_id: int | None,
+    correct_channel: int | None = config.channels["guess"],
+    correct_count: int | None = 1,
 ) -> bool:
     """
     NOTE: Only works with custom emojis
@@ -124,7 +127,7 @@ async def addxp(user: int, xp: int):
         f"https://www.kiai.app/api/v2/{config.guild_id}/member/{user}/xp",
         headers={
             "authorization": config.kiai_token,
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
         },
         json={"xp": xp},
     ) as response:

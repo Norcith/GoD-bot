@@ -206,9 +206,7 @@ class Win_commands(commands.Cog):
     )
     @app_commands.describe(user="The user to query the wins from")
     async def win_query(
-        self,
-        interaction: discord.Interaction,
-        user: discord.User | None = None
+        self, interaction: discord.Interaction, user: discord.User | None = None
     ):
         if user is None:
             target = interaction.user
@@ -222,14 +220,14 @@ class Win_commands(commands.Cog):
 
     @win.command(name="change", description="Add or remove wins from a user")
     @app_commands.describe(
-        member= "The user to add/remove the wins from",
-        amount= "The amount of wins to add. Defaults to 1. Can be negative"
+        member="The user to add/remove the wins from",
+        amount="The amount of wins to add. Defaults to 1. Can be negative",
     )
     async def win_change(
         self,
         interaction: discord.Interaction,
         member: discord.Member,
-        amount: app_commands.Range[int, -100, 100] = 1
+        amount: app_commands.Range[int, -100, 100] = 1,
     ):
         await interaction.response.defer(ephemeral=True)
         send = await perform_updates(interaction, member, amount)
@@ -237,14 +235,13 @@ class Win_commands(commands.Cog):
 
     @win.command(name="set", description="Set a user's wins to a number.")
     @app_commands.describe(
-        member= "The user to set wins for",
-        amount= "The amount to set"
+        member="The user to set wins for", amount="The amount to set"
     )
     async def win_set(
         self,
         interaction: discord.Interaction,
         member: discord.Member,
-        amount: app_commands.Range[int, 0, 1000]
+        amount: app_commands.Range[int, 0, 1000],
     ):
         await interaction.response.defer(ephemeral=True)
         current_amount = await db.wins.get(member.id, default=0)

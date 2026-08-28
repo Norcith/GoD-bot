@@ -1,12 +1,16 @@
 import os
+
 import aiosqlite
+
 import config
+
 from .wrapper import Table
 
 conn = None
 
 wins = None
 support = None
+
 
 async def init():
     global conn
@@ -17,7 +21,7 @@ async def init():
 
     support = Table(conn, "main")
     wins = Table(conn, "wins")
-    advancements = Table(conn, "advancements", config.table_defaults['advancements'])
+    advancements = Table(conn, "advancements", config.table_defaults["advancements"])
     await support.init()
     await wins.init()
     await advancements.init()
