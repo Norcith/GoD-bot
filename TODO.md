@@ -11,6 +11,7 @@
 # TESTs
 
 # TODOs
+- **DO NOT DELETE THE DISCORD-PY BRANCH** (Idk if main is the correct one yet)
 - Add popping of db if wins is <=0
 - Add if_role util function
 - Fix ruff shit
