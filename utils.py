@@ -6,12 +6,6 @@ import config
 # GET FUNCTIONS #
 #################
 
-async def get_channel(channel_id) -> discord.abc.GuildChannel | discord.Thread | discord.abc.PrivateChannel | None:
-    channel = bot.get_channel(channel_id)
-    if channel:
-        return channel
-    output = await bot.fetch_channel(channel_id)
-    return output
 
 async def get_channel(
     channel_id: int,
@@ -30,14 +24,15 @@ async def get_message(
     channel: int | discord.abc.Messageable,
     message_id: int,
 ) -> discord.Message | None:
+    fetched_channel = channel
     if isinstance(channel, int):
-        channel = await get_channel(channel)
+        fetched_channel = await get_channel(channel)
 
-    if channel is None:
+    if not isinstance(fetched_channel, discord.abc.Messageable):
         return None
 
     try:
-        return await channel.fetch_message(message_id)
+        return await fetched_channel.fetch_message(message_id)
     except discord.NotFound:
         return None
 
@@ -114,6 +109,7 @@ async def is_valid(
 
     if correct_count is not None:
         message = await get_message(payload.channel_id, payload.message_id)
+        assert isinstance(message, discord.Message)
         reaction = any(
             r.count == correct_count and getattr(r.emoji, "id", None) == correct_id
             for r in message.reactions
@@ -124,7 +120,7 @@ async def is_valid(
 
 
 async def addxp(user: int, xp: int):
-    async with bot.session.patch(
+    async with bot.session.patch(  # pyright: ignore[reportAttributeAccessIssue]
         f"https://www.kiai.app/api/v2/{config.guild_id}/member/{user}/xp",
         headers={
             "authorization": config.kiai_token,

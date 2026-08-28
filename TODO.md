@@ -1,4 +1,5 @@
 # Notes:
+- **DO NOT DELETE THE DISCORD-PY BRANCH** (Idk if main is the correct one yet)
 - Guesses ≠ Premoves
 - Guess detection = Reactions ≠ Messages
 - No user inputs in SQL f-strings
@@ -11,13 +12,11 @@
 # TESTs
 
 # TODOs
-- **DO NOT DELETE THE DISCORD-PY BRANCH** (Idk if main is the correct one yet)
-- Add popping of db if wins is <=0
+- Add skipping of leaderboard if wins is <=0
 - Add if_role util function
-- Fix ruff shit
-- Fix pyright shit
-- Add stop dev command back
+- Add better type inferring when pulling from db
 - Proper logging
+- Add stop dev command back
 - Make config reloadable
 
 ## Achievements:

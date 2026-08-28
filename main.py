@@ -22,7 +22,7 @@ async def setup_hook():
 
     await init_db()
 
-    bot.session = aiohttp.ClientSession()
+    bot.session = aiohttp.ClientSession()  # pyright: ignore ( reportAttributeAccessIssue)
 
     for i in config.cogs:
         await bot.load_extension(i)

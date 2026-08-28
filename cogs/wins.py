@@ -11,7 +11,7 @@ import config
 import database.tables as db
 import utils
 from bot import bot
-from utils import log  # noqa: L401, RUF100
+from utils import log  # noqa: F401, RUF100
 
 
 def get_win_treshold(win_count: int, thresholds: list[int]) -> int:
@@ -30,7 +30,7 @@ async def perform_updates(
 ) -> tuple[bool, str]:
     add = amount >= 0
     if interaction and (
-        discord.utils.get(interaction.user.roles, id=config.roles["host"]) is None
+        discord.utils.get(interaction.user.roles, id=config.roles["host"]) is None  # pyright: ignore[reportAttributeAccessIssue]
     ):
         return True, "❌ Missing permissions"
 
@@ -113,23 +113,28 @@ class LeaderBoardView(discord.ui.LayoutView):
 
     def build_header(self) -> discord.ui.Container:
         return discord.ui.Container(
-                        discord.ui.Section(
-                            discord.ui.TextDisplay("# Guess or Die Leaderboard\nUpdates automatically after every round"),
-                            accessory=discord.ui.Thumbnail("https://cdn.discordapp.com/emojis/1358053886799249611.webp"),
-                        )
-                    )
+            discord.ui.Section(
+                discord.ui.TextDisplay(
+                    "# Guess or Die Leaderboard\nUpdates automatically after every round"
+                ),
+                accessory=discord.ui.Thumbnail(
+                    "https://cdn.discordapp.com/emojis/1358053886799249611.webp"
+                ),
+            )
+        )
 
     @staticmethod
     def _part(role_id: int, treshold: int, users: list | None):
         header = f"## <@&{role_id}> - {treshold} {'win' if treshold == 1 else 'wins'}"
         names = ""
         if users:
-             names = "\n" + ' '.join(f"<@{ping}>" for ping in users)
+            names = "\n" + " ".join(f"<@{ping}>" for ping in users)
         return discord.ui.TextDisplay(header + names)
 
     def build_body(self) -> discord.ui.Container:
         thresholds = sorted(config.winroles.keys())
         groups = [[] for _ in thresholds]
+        assert isinstance(self.ids, dict)
         for user, wins in self.ids.items():
             idx = get_win_treshold(wins, thresholds)
             groups[idx].append(user)
@@ -159,28 +164,32 @@ class Leaderboard(commands.Cog):
     )
     async def reload_leaderboard(self, interaction: discord.Interaction):
         await interaction.response.defer(ephemeral=True)
-        if discord.utils.get(interaction.user.roles, id=config.roles["host"]) is None:
+        if discord.utils.get(interaction.user.roles, id=config.roles["host"]) is None:  # pyright: ignore[reportAttributeAccessIssue]
             await interaction.followup.send("❌ Missing permissions", ephemeral=True)
             return
 
         try:
             channel = await utils.get_channel(config.channels["leaderboard"])
+            assert isinstance(channel, discord.TextChannel)
             try:
                 message_id = await db.support.get(
                     "leaderboard.leaderboard_id", default=0
                 )
                 message = await utils.get_message(channel, message_id)
             except (discord.NotFound, discord.HTTPException):
-                view = LeaderBoardView(True)
+                view = LeaderBoardView(loading=True)
                 message = await channel.send(view=view)
                 await db.support.set("leaderboard.leaderboard_id", message.id)
 
             win_data = await db.wins.dump()
-            view = LeaderBoardView(False, win_data)
+            view = LeaderBoardView(loading=False, ids=win_data)
+            assert isinstance(message, discord.Message)
             await message.edit(view=view)
 
-            await interaction.followup.send("Operation completed successfully", ephemeral=True)
-        except Exception as e:
+            await interaction.followup.send(
+                "Operation completed successfully", ephemeral=True
+            )
+        except Exception as e:  # noqa BLE001
             logging.error("Manual leaderboard update failed: " + str(e))
             await interaction.followup.send("❌ An error occurred", ephemeral=True)
 
@@ -226,10 +235,7 @@ class Win_commands(commands.Cog):
         send = await self._perform_updates(interaction, member, amount)
         await interaction.followup.send(send[1], ephemeral=True)
 
-    @win.command(
-        name= "set",
-        description= "Set a user's wins to a number."
-    )
+    @win.command(name="set", description="Set a user's wins to a number.")
     @app_commands.describe(
         member= "The user to set wins for",
         amount= "The amount to set"
@@ -276,7 +282,6 @@ class Hint_pinning(commands.Cog):
     async def _unpin_hints():
         channel = await utils.get_channel(config.channels["guess"])
         messages = await db.support.get("pinned_messages", default=[])
-        assert isinstance(messages, list)
         for i in messages:
             msg = await utils.get_message(channel, i)
             if msg:
@@ -287,6 +292,7 @@ class Hint_pinning(commands.Cog):
 
     @commands.Cog.listener()
     async def on_raw_reaction_add(self, payload: discord.RawReactionActionEvent):
+        assert payload.member is not None
         if await utils.is_valid(payload, config.emojis["correct"]["id"]):
             await self._update_winner(payload.member)
             await self._unpin_hints()
