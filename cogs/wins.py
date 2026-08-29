@@ -136,6 +136,8 @@ class LeaderBoardView(discord.ui.LayoutView):
         groups = [[] for _ in thresholds]
         assert isinstance(self.ids, dict)
         for user, wins in self.ids.items():
+            if wins <= 0:
+                continue
             idx = get_win_treshold(wins, thresholds)
             groups[idx].append(user)
 

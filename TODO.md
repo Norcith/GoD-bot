@@ -12,7 +12,6 @@
 # TESTs
 
 # TODOs
-- Skipping of leaderboard if wins is <=0
 - Standalone logger
 - Add if_role util function
 - Add stop dev command back
