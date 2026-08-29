@@ -1,15 +1,17 @@
+import logging
 import os
 
 import aiosqlite
 
 import config
 
-from .wrapper import Table
+from .wrapper import DynamicTable, StaticTable
 
 conn = None
 
 wins = None
 support = None
+advancements = None
 
 
 async def init():
@@ -19,9 +21,13 @@ async def init():
     DB_PATH = os.path.join(os.path.dirname(__file__), "bot.db")
     conn = await aiosqlite.connect(DB_PATH)
 
-    support = Table(conn, "main")
-    wins = Table(conn, "wins")
-    advancements = Table(conn, "advancements", config.table_defaults["advancements"])
+    support = StaticTable(conn, "main")
+    wins = StaticTable(conn, "wins")
+    advancements = DynamicTable(
+        conn, "advancements", config.table_defaults["advancements"]
+    )
     await support.init()
     await wins.init()
     await advancements.init()
+
+    logging.info("Database initialized")

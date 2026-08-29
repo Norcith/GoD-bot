@@ -2,23 +2,23 @@
 - **DO NOT DELETE THE DISCORD-PY BRANCH** (Idk if main is the correct one yet)
 - Guesses ≠ Premoves
 - Guess detection = Reactions ≠ Messages
-- No user inputs in SQL f-strings
+- No user inputs in SQL f-strings (duh)
 - Use Messageables when possible
 
 # FIXMEs
-- Database generation not wokring
 - Bot close
 - (Interaction sync problem)
 
 # TESTs
 
 # TODOs
-- Add better type inferring when pulling from db
-- Add skipping of leaderboard if wins is <=0
-- Proper logging
+- Skipping of leaderboard if wins is <=0
+- Standalone logger
 - Add if_role util function
 - Add stop dev command back
 - Make config reloadable
+- Actual logging
+- ACHIEVEMENTS!!
 
 ## Achievements:
 - Dreamcrusher
