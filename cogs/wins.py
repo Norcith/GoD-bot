@@ -173,12 +173,10 @@ class Leaderboard(commands.Cog):
         try:
             channel = await utils.get_channel(config.channels["leaderboard"])
             assert isinstance(channel, discord.TextChannel)
-            try:
-                message_id = await db.support.get(
-                    "leaderboard.leaderboard_id", default=0
-                )
-                message = await utils.get_message(channel, message_id)
-            except (discord.NotFound, discord.HTTPException):
+
+            message_id = await db.support.get("leaderboard.leaderboard_id", default=0)
+            message = await utils.get_message(channel, message_id)
+            if message is None:
                 view = LeaderBoardView(loading=True)
                 message = await channel.send(view=view)
                 await db.support.set("leaderboard.leaderboard_id", message.id)
@@ -191,8 +189,8 @@ class Leaderboard(commands.Cog):
             await interaction.followup.send(
                 "Operation completed successfully", ephemeral=True
             )
-        except Exception as e:  # noqa BLE001
-            logging.error("Manual leaderboard update failed: " + str(e))
+        except Exception:
+            logging.exception("Manual leaderboard update failed")
             await interaction.followup.send("❌ An error occurred", ephemeral=True)
 
 
