@@ -278,6 +278,7 @@ class Hint_pinning(commands.Cog):
     @staticmethod
     async def _unpin_hints():
         channel = await utils.get_channel(config.channels["guess"])
+        assert isinstance(channel, discord.abc.Messageable)
         messages = await db.support.get("pinned_messages", default=[])
         for i in messages:
             msg = await utils.get_message(channel, i)
