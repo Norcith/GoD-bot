@@ -6,18 +6,17 @@
 - Use Messageables when possible
 
 # FIXMEs
-- Bot close
 - (Interaction sync problem)
 
 # TESTs
 
 # TODOs
+- ACHIEVEMENTS!!
 - Standalone logger
-- Add if_role util function
-- Add stop dev command back
 - Make config reloadable
 - Actual logging
-- ACHIEVEMENTS!!
+- (Bot close)
+- (Add if_role util function)
 
 ## Achievements:
 - Dreamcrusher

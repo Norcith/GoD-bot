@@ -18,7 +18,7 @@ cogs = [
     "cogs.wins",
 ]
 
-app_commands_choices = {"dev": {"Stop bot": "close", "Reload all extensions": "reload"}}
+app_commands_choices = {"dev": {"Reload all extensions": "reload"}}
 
 table_defaults = {"advancements": ["dreamcrusher_last_winner"]}
 
