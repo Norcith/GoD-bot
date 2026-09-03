@@ -6,8 +6,7 @@ from discord import app_commands
 from discord.ext import commands
 
 import config
-from bot import bot
-from utils import log
+from utils import log  # noqa F401
 
 
 async def setup(bot):

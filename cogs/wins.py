@@ -10,7 +10,6 @@ from discord.ext import commands
 import config
 import database.tables as db
 import utils
-from bot import bot
 from utils import log  # noqa: F401, RUF100
 
 
@@ -269,7 +268,7 @@ class Hint_pinning(commands.Cog):
     async def _update_winner(self, member: discord.Member):
         send = await perform_updates(None, member, 1)
         if send[0]:
-            messageable_ = bot.get_partial_messageable(config.channels["log"])
+            messageable_ = self.bot.get_partial_messageable(config.channels["log"])
             await messageable_.send(
                 "There was a problem while automatically updating the winner's stats, please read bellow:\n"
                 + send[1]

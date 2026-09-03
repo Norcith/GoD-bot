@@ -7,3 +7,11 @@ intents.members = True
 intents.message_content = True
 
 bot = commands.Bot(intents=intents, command_prefix="!")
+
+
+class ReportableError(Exception):
+    pass
+
+
+class LoggableError(Exception):
+    pass

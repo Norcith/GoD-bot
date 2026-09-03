@@ -4,8 +4,8 @@ import aiohttp
 import discord
 
 import config
-from bot import bot
 from database.tables import init as init_db
+from objects import bot
 
 
 @bot.event

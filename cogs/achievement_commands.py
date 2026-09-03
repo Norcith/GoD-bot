@@ -6,6 +6,7 @@ from discord.ext import commands
 
 import config
 import utils
+from objects import *
 
 
 async def setup(bot):

@@ -3,7 +3,7 @@ import logging
 import discord
 
 import config
-from bot import bot
+from objects import bot
 
 #################
 # GET FUNCTIONS #
