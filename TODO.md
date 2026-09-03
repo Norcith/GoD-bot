@@ -11,12 +11,13 @@
 # TESTs
 
 # TODOs
+- Switch to decorators for role checks
+- Switch to errors instead of returns
 - ACHIEVEMENTS!!
 - Standalone logger
 - Make config reloadable
 - Actual logging
 - (Bot close)
-- (Add if_role util function)
 
 ## Achievements:
 - Dreamcrusher
