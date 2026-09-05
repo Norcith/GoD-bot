@@ -13,8 +13,7 @@ owner_id = 1165220639460818994
 ignore_cogs = 1
 cogs = [
     "cogs.dev",
-    #    "cogs.achievements",
-    "cogs.achievement_commands",
+    "cogs.achievements",
     "cogs.wins",
 ]
 

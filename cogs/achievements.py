@@ -56,7 +56,7 @@ async def upd_achievement(
 class Achievement_commands(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-        logging.info("Cog 'achievements' loaded.")
+        logging.info("Cog 'achievement_commands' loaded.")
 
     @commands.has_role(config.roles["host"])
     @app_commands.command(
@@ -93,5 +93,11 @@ class Achievement_commands(commands.Cog):
         # TESME: error messages
 
 
+class Achievements(commands.Cog):
+    def __init__(self, bot):
+        self.bot = bot
+
+
 async def setup(bot):
     await bot.add_cog(Achievement_commands(bot))
+    await bot.add_cog(Achievements(bot))
