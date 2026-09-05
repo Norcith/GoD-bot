@@ -20,27 +20,39 @@
 - (Bot close)
 
 ## Achievements:
-- Dreamcrusher
-- Pure. Genius. Strategy.
-- Flawless
-- Already?
-- Brilliant?
-- Brilliant.
-- Back to back!
-- Let others win!
-- Severely Damaged Target
-- Fell Off Hard
-- I always comeback.
-- Wasted talent
-- Trust the process.
-- Completionist
-- True Completionist
-- Collector
-- Collector+
-- Collector++
-- Those who forget history are doomed to repeat it
-- I am so lonely…
-- On point!
-- Patience is key
-- Slow and steady…
-- (Special Guest!)
+Back to back!  - Win back to back - 10k 
+Let others win!  - Win back to back to back - 20k 
+Dreamcrusher - Break someone’s back to back streak - 10k
+
+Pure. Genius. Strategy.  - Win with a premove - 40k 
+Frenzy - Premove 5 times in one round - 10k
+
+Flawless - Get a streak of 8 guesses without any inaccuracies, mistakes or blunders - 5k 
+Brilliant? - Get two great guesses in a row - 10k 
+Brilliant.  - Get a brilliant guess - Nothing
+Completionist - Get at least five different reactions in one round - 15k
+True Completionist - Get ALL the possible reactions in one round - 25k
+I always comeback.  - Win a round after getting three blunders - 10k
+Wasted talent - Get two brilliant reactions in a round, but don’t win that round - 15k 
+
+Already?  - Win a round less than 10 minutes after the round started - 20k 
+On point!  - Guess EXACTLY 60 minutes after your last guess - 5k
+Fell Off Hard - Get a blunder in the first five minutes of a round - Nothing
+
+Copymachine  - Guess the exact same item as the person before you - Nothing 
+One man’s trash is another man’s treasure - Win a round with an item that has been guessed in the previous round by another player - 10k 
+Trust the process.  - Guess the item that won the last round - Nothing
+I am so lonely…  - Guess three times in a row, with at most one other person’s guess in between your guesses - 10k 
+
+Collector - Get 10 green achievements - 20k
+Collector+ - Get 10 yellow achievements - 50k
+Collector++ - Get 10 red achievements - 100k 
+
+Severely Damaged Target - Win a round in which you guessed at least 15 times - 5k 
+Patience is key - Win a round with three or more hints in one guess - 25k 
+Slow and steady…  - Win a round that lasted 7 hints or more - 15k
+
+*Guess AND Die!  - Win a round and then don’t send anything in the guess-or-die channel for 24 hours - Nothing*
+*@Infected?  - Guess frogspawn - Nothing*
+*@Following the meta.  - Premove potato (only one achievement will be given per premove session) - Nothing*
+*Those who forget history are doomed to repeat it - Have all of your guesses in a round be mistakes (at least 5)(All guesses must be different)- Nothing*
