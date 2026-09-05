@@ -1,5 +1,4 @@
 # Notes:
-- **DO NOT DELETE THE DISCORD-PY BRANCH** (Idk if main is the correct one yet)
 - Guesses ≠ Premoves
 - Guess detection = Reactions ≠ Messages
 - No user inputs in SQL f-strings (duh)
@@ -16,7 +15,7 @@
 - Switch to decorators for role checks
 - Switch to errors instead of returns
 - ACHIEVEMENTS!!
-- Standalone logger
+- Switch from logging to logguru
 - Make config reloadable
 - Actual logging
 - (Bot close)
