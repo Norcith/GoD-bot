@@ -42,42 +42,26 @@ roles = {"ping": 1497268204714852544, "host": 1502304039763710164}
 
 rarities = ["🟢", "🟡", "🟠", "🔵"]
 achievements = {
-    "dreamcrusher": {
-        "label": "Dreamcrusher",
+    "backtoback": {
+        "label": "Back to back!",
         "xp": 10,
         "id": 1500514541832765501,
         "rarity": 1,
     },
-    "puregeniusstrategy": {
-        "label": "Pure. Genius. Strategy.",
-        "xp": 40,
+    "letotherswin": {
+        "label": "Let others win!",
+        "xp": 20,
         "id": 1500514591568953467,
         "rarity": 2,
     },
-    "flawless": {"label": "Flawless", "xp": 5, "id": 1500514622397218977, "rarity": 1},
-    "already": {"label": "Already?", "xp": 20, "id": 1500514658484748440, "rarity": 2},
-    "great": {"label": "Brilliant?", "xp": 10, "id": 1500514679632695397, "rarity": 1},
-    "brilliant": {
-        "label": "Brilliant.",
-        "xp": 0,
-        "id": 1500514702826930288,
-        "rarity": 1,
-    },
-    "backtoback": {
-        "label": "Back to back!",
+    "dreamcrusher": {
+        "label": "Dreamcrusher",
         "xp": 10,
-        "id": 1500514953902293013,
+        "id": 1500514622397218977,
         "rarity": 1,
-    },
-    "backtobacktoback": {
-        "label": "Let others win!",
-        "xp": 20,
-        "id": 1500514978493370480,
-        "rarity": 2,
     },
 }
 
-# TODO: Convert winroles to single dict
 win_xp = 10000
 winroles = {
     1: 1502303646724001983,
