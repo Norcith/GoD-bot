@@ -11,6 +11,8 @@
 # TESTs
 
 # TODOs
+- Add achievement announcement
+- Add win announcement
 - Switch to decorators for role checks
 - Switch to errors instead of returns
 - ACHIEVEMENTS!!
