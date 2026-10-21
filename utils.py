@@ -1,4 +1,5 @@
 import logging
+from dataclasses import is_dataclass
 
 import discord
 
@@ -90,6 +91,19 @@ async def get_role(role_id: int) -> discord.Role | None:
         return await guild.fetch_role(role_id)
     except discord.NotFound:
         return None
+
+
+##############
+# PREDICATES #
+##############
+
+
+async def is_allowed(interaction: discord.Interaction) -> bool:
+    member = await get_member(interaction.user.id)
+    assert member is not None
+    return member.guild_permissions.administrator or any(
+        r.id == config.roles["host"] for r in member.roles
+    )
 
 
 ###################
