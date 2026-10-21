@@ -3,6 +3,7 @@
 
 import logging
 
+import async_event_bus
 import discord
 from discord import app_commands
 from discord.ext import commands
@@ -10,6 +11,7 @@ from discord.ext import commands
 import config
 import database.tables as db
 import utils
+from objects import bus  # noqa: F401, RUF100
 from utils import log  # noqa: F401, RUF100
 
 
@@ -200,9 +202,7 @@ class Win_commands(commands.Cog):
 
     win = app_commands.Group(name="wins", description="View or edit a user's wins")
 
-    @win.command(
-        name="get", description="Query a user's win count. No permissions required"
-    )
+    @win.command(name="get", description="Query a user's win count")
     @app_commands.describe(user="The user to query the wins from")
     async def win_query(
         self, interaction: discord.Interaction, user: discord.User | None = None
@@ -254,6 +254,12 @@ class Hint_pinning(commands.Cog):
         self.bot = bot
         logging.info("Cog 'hint_pinning' loaded.")
 
+    async def cog_load(self):
+        bus.on("win")(self.bus_on_win)
+
+    async def cog_unload(self):
+        bus.unsubscribe("win", self.bus_on_win)
+
     @commands.Cog.listener()
     async def on_message(self, message: discord.Message):
 
@@ -287,12 +293,9 @@ class Hint_pinning(commands.Cog):
         # except (discord.NotFound, discord.HTTPException):
         #    pass
 
-    @commands.Cog.listener()
-    async def on_raw_reaction_add(self, payload: discord.RawReactionActionEvent):
-        assert payload.member is not None
-        if await utils.is_valid(payload, config.emojis["correct"]["id"]):
-            await self._update_winner(payload.member)
-            await self._unpin_hints()
+    async def bus_on_win(self, ctx: async_event_bus.EventContext):
+        await self._update_winner(ctx.args[0])
+        await self._unpin_hints()
 
 
 async def setup(bot):

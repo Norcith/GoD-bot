@@ -15,6 +15,7 @@ cogs = [
     "cogs.dev",
     "cogs.achievements",
     "cogs.wins",
+    "cogs.events",
 ]
 
 app_commands_choices = {"dev": {"Reload all extensions": "reload"}}
