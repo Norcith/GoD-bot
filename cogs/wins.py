@@ -152,12 +152,12 @@ class Leaderboard(commands.Cog):
             channel = await utils.get_channel(config.channels["leaderboard"])
             assert isinstance(channel, discord.TextChannel)
 
-            message_id = await db.support.get("leaderboard.leaderboard_id", default=0)
+            message_id = await db.support.get("leaderboard_id", default=0)
             message = await utils.get_message(channel, message_id)
             if message is None:
                 view = LeaderBoardView(loading=True)
                 message = await channel.send(view=view)
-                await db.support.set("leaderboard.leaderboard_id", message.id)
+                await db.support.set("leaderboard_id", message.id)
 
             win_data = await db.wins.dump()
             view = LeaderBoardView(loading=False, ids=win_data)
