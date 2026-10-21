@@ -1,4 +1,5 @@
 import logging
+from typing import ClassVar
 
 import discord
 from discord import app_commands
@@ -71,39 +72,68 @@ class Achievement_commands(commands.Cog):
         self.bot = bot
         logging.info("Cog 'achievement_commands' loaded.")
 
-    @commands.has_role(config.roles["host"])
-    @app_commands.command(
-        name="achievement", description="Grant or revoke an achievement"
+    achievement = app_commands.Group(
+        name="acheviement", description="Grant or revoke an achievement"
     )
+
+    ERROR_MESSAGES: ClassVar[dict[str, str]] = {
+        "role": "The xp has been updated but the role hasn't.",
+        "xp": "the operation failed. This is likely related to granting the xp.",
+    }
+
+    @app_commands.check(utils.is_allowed)
+    @achievement.command(name="grant", description="Grant an achievement to a member")
     @app_commands.describe(
-        member="The user to affect",
+        member="The affected member",
         achievement="The achievement in question",
-        revoke="Whether to revoke the achievement or not",
+        announce="(Defaults to true) Whether to send a message pinging the members in #guess-or-die-achievers",
     )
-    async def achieve(
+    async def adv_grant(
         self,
         interaction: discord.Interaction,
         member: discord.Member,
         achievement: discord.Role,
-        revoke: bool = False,
+        announce: bool = True,
     ):
-        ERROR_MESSAGES = {
-            "role": "The xp has been updated but the role hasn't.",
-            "xp": "the operation failed. This is likely related to granting the xp.",
-        }
         await interaction.response.defer(ephemeral=True)
         try:
-            await upd_achievement(member, achievement, revoke)
+            await upd_achievement(member, achievement, False, announce)
             await interaction.followup.send(
-                f"Achievement sucessfully {'removed' if revoke else 'granted'}",
+                "Achievement sucessfully granted.",
                 ephemeral=True,
             )
         except ReportableError as error:
             await interaction.followup.send(str(error), ephemeral=True)
         except LoggableError as error:
-            message = (ERROR_MESSAGES.get(str(error), "An unknown error occured"),)
+            message = (self.ERROR_MESSAGES.get(str(error), "An unknown error occured"),)
             await interaction.followup.send(f"{message}\n{config.error_message}")
-        # TESME: error messages
+
+    @app_commands.check(utils.is_allowed)
+    @achievement.command(
+        name="revoke", description="Revoke an achievement from a member"
+    )
+    @app_commands.describe(
+        member="The affected member",
+        achievement="The achievement in question",
+    )
+    async def adv_revoke(
+        self,
+        interaction: discord.Interaction,
+        member: discord.Member,
+        achievement: discord.Role,
+    ):
+        await interaction.response.defer(ephemeral=True)
+        try:
+            await upd_achievement(member, achievement, True, False)
+            await interaction.followup.send(
+                "Achievement sucessfully revoked.",
+                ephemeral=True,
+            )
+        except ReportableError as error:
+            await interaction.followup.send(str(error), ephemeral=True)
+        except LoggableError as error:
+            message = (self.ERROR_MESSAGES.get(str(error), "An unknown error occured"),)
+            await interaction.followup.send(f"{message}\n{config.error_message}")
 
 
 class Achievements(commands.Cog):
