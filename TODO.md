@@ -18,7 +18,6 @@ Achievement candidates channel?
 # TODOs
 
 - Switch to decorators for role checks
-- Switch to errors instead of returns
 - ACHIEVEMENTS!!
 - Switch from logging to logguru -> Actual logging
 - Make config reloadable

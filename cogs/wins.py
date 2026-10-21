@@ -1,6 +1,6 @@
 # Win-related commands (shared helpers)
 # Leaderboard generation, win commands and hint pin/unpin
-
+# TEST: Everything
 import logging
 
 import async_event_bus
@@ -11,7 +11,7 @@ from discord.ext import commands
 import config
 import database.tables as db
 import utils
-from objects import bus  # noqa: F401, RUF100
+from objects import *  # noqa: F401, RUF100
 from utils import log  # noqa: F401, RUF100
 
 
@@ -26,13 +26,12 @@ def get_win_treshold(win_count: int, thresholds: list[int]) -> int:
     return result
 
 
-async def perform_updates(
-    interaction: discord.Interaction | None, member: discord.Member, amount: int
-) -> tuple[bool, str]:
+async def perform_updates(member: discord.Member, amount: int):
     add = amount >= 0
 
     wins = await db.wins.get(member.id, default=0)
     wins += amount
+    await db.wins.set(member.id, wins)
 
     thresholds = sorted(config.winroles.keys())  # All win roles counts
     idx = get_win_treshold(wins, thresholds)  # Max role the user has
@@ -52,8 +51,6 @@ async def perform_updates(
     intersect_add = list(ids_add - wanted_roles)
     intersect_remove = list(ids_remove & wanted_roles)
 
-    error = []
-
     try:
         objs_add = []
         objs_remove = []
@@ -68,7 +65,9 @@ async def perform_updates(
         await member.remove_roles(*objs_remove)
 
     except (discord.HTTPException, discord.Forbidden):
-        error.append("- The win roles haven't been updated\n")
+        raise ReportableError(
+            "Neither the xp nor the roles have been updated due to an issue with the latter"
+        )
 
     try:
         if add:
@@ -76,22 +75,7 @@ async def perform_updates(
         else:
             await utils.addxp(member.id, -config.win_xp)
     except (discord.HTTPException, discord.Forbidden):
-        error.append("- The xp hasn't been updated\n")
-
-    await db.wins.set(member.id, wins)
-
-    is_error = error != []
-    if is_error:
-        output = (
-            "⚠️ The following error(s) occured:\n"
-            + "".join(error)
-            + "The rest has been updated successfully. The leaderboard will still show the correct win count on its next update.\n"
-            + config.error_message
-        )
-    else:
-        output = "Operation completed successfully"
-
-    return is_error, output
+        raise ReportableError("The roles have been updated, but the xp hasn't")
 
 
 class LeaderBoardView(discord.ui.LayoutView):
@@ -195,6 +179,23 @@ class Win_commands(commands.Cog):
 
     win = app_commands.Group(name="wins", description="View or edit a user's wins")
 
+    @staticmethod
+    async def run_and_handle(
+        interaction: discord.Interaction, member: discord.Member, amount: int
+    ):
+        await interaction.response.defer(ephemeral=True)
+        try:
+            await perform_updates(member, amount)
+            await interaction.followup.send("Operation completed successfully.")
+
+        except ReportableError as e:
+            await interaction.followup.send(
+                "The win count has been internally updated, but the user hass only been partially affected:"
+                + f"```{e}```"
+                + config.error_message
+            )
+
+    @app_commands.check(utils.is_allowed)
     @win.command(name="get", description="Query a user's win count")
     @app_commands.describe(user="The user to query the wins from")
     async def win_query(
@@ -222,9 +223,7 @@ class Win_commands(commands.Cog):
         member: discord.Member,
         amount: app_commands.Range[int, -100, 100] = 1,
     ):
-        await interaction.response.defer(ephemeral=True)
-        send = await perform_updates(interaction, member, amount)
-        await interaction.followup.send(send[1], ephemeral=True)
+        await self.run_and_handle(interaction, member, amount)
 
     @app_commands.check(utils.is_allowed)
     @win.command(name="set", description="Set a user's wins to a number.")
@@ -237,11 +236,9 @@ class Win_commands(commands.Cog):
         member: discord.Member,
         amount: app_commands.Range[int, 0, 1000],
     ):
-        await interaction.response.defer(ephemeral=True)
         current_amount = await db.wins.get(member.id, default=0)
         calculated_amount = amount - current_amount
-        send = await perform_updates(interaction, member, calculated_amount)
-        await interaction.followup.send(send[1], ephemeral=True)
+        await self.run_and_handle(interaction, member, calculated_amount)
 
 
 class Hint_pinning(commands.Cog):
@@ -267,13 +264,10 @@ class Hint_pinning(commands.Cog):
             await db.support.set("pinned_messages", pins)
 
     async def _update_winner(self, member: discord.Member):
-        send = await perform_updates(None, member, 1)
-        if send[0]:
-            messageable_ = self.bot.get_partial_messageable(config.channels["log"])
-            await messageable_.send(
-                "There was a problem while automatically updating the winner's stats, please read bellow:\n"
-                + send[1]
-            )
+        try:
+            send = await perform_updates(None, member, 1)
+        except LoggableError as e:
+            ...
 
     @staticmethod
     async def _unpin_hints():
