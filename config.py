@@ -27,6 +27,7 @@ channels = {
     "guess": 1497267598663090188,
     "leaderboard": 1515732338091491379,
     "commands": 1516160448091652166,
+    "achievements": 1516159726864306480,
 }
 
 emojis = {

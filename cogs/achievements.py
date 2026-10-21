@@ -10,18 +10,23 @@ from objects import *
 
 
 async def upd_achievement(
-    member: discord.Member, achievement: discord.Role, revoke: bool
+    member: discord.Member,
+    achievement: discord.Role,
+    revoke: bool,
+    announce: bool = True,
 ):
+    adv_id = achievement.id
     # Check if role is valid
     try:
-        xp = config.achievements[config.achievements_reverted[achievement.id]]["xp"]
+        data = config.achievements[config.achievements_reverted[adv_id]]
     except KeyError:
         raise ReportableError("❌ Not an achievement role")
 
+    xp = data["xp"]
     if revoke:
-        # Check if user is eligible
-        if discord.utils.get(member.roles, id=achievement.id) is None:
-            raise ReportableError("❌ The user doesn't have this achievement")
+        # Check if member is eligible
+        if discord.utils.get(member.roles, id=adv_id) is None:
+            raise ReportableError("❌ The member doesn't have this achievement")
 
         # Update xp
         try:
@@ -36,9 +41,9 @@ async def upd_achievement(
             raise LoggableError("role")
 
     else:
-        # Check if user is eligible
-        if discord.utils.get(member.roles, id=achievement.id) is not None:
-            raise ReportableError("❌ The user already has this role")
+        # Check if member is eligible
+        if discord.utils.get(member.roles, id=adv_id) is not None:
+            raise ReportableError("❌ The member already has this role")
 
         # Update xp
         try:
@@ -51,6 +56,14 @@ async def upd_achievement(
             await member.add_roles(achievement)
         except (discord.HTTPException, discord.Forbidden):
             raise LoggableError("role")
+
+    # Announce achievement
+    if announce and not revoke:
+        channel = await utils.get_channel(config.channels["achievements"])
+        assert channel is not None
+        await channel.send(
+            f"{member.mention} got {config.rarities[data['rarity']]} '{data['label']}' ({xp}k)"
+        )
 
 
 class Achievement_commands(commands.Cog):
