@@ -30,10 +30,6 @@ async def perform_updates(
     interaction: discord.Interaction | None, member: discord.Member, amount: int
 ) -> tuple[bool, str]:
     add = amount >= 0
-    if interaction and (
-        discord.utils.get(interaction.user.roles, id=config.roles["host"]) is None  # pyright: ignore[reportAttributeAccessIssue]
-    ):
-        return True, "❌ Missing permissions"
 
     wins = await db.wins.get(member.id, default=0)
     wins += amount
@@ -161,16 +157,13 @@ class Leaderboard(commands.Cog):
         self.bot = bot
         logging.info("Cog 'leaderboard' loaded.")
 
+    @app_commands.check(utils.is_allowed)
     @app_commands.command(
         name="update_leaderboard",
         description="Referesh or resend the leaderboard in the configured channel",
     )
     async def reload_leaderboard(self, interaction: discord.Interaction):
         await interaction.response.defer(ephemeral=True)
-        if discord.utils.get(interaction.user.roles, id=config.roles["host"]) is None:  # pyright: ignore[reportAttributeAccessIssue]
-            await interaction.followup.send("❌ Missing permissions", ephemeral=True)
-            return
-
         try:
             channel = await utils.get_channel(config.channels["leaderboard"])
             assert isinstance(channel, discord.TextChannel)
@@ -217,6 +210,7 @@ class Win_commands(commands.Cog):
             f"{target.display_name} has **{count}** registered {'win' if count == 1 else 'wins'}",
         )
 
+    @app_commands.check(utils.is_allowed)
     @win.command(name="change", description="Add or remove wins from a user")
     @app_commands.describe(
         member="The user to add/remove the wins from",
@@ -232,6 +226,7 @@ class Win_commands(commands.Cog):
         send = await perform_updates(interaction, member, amount)
         await interaction.followup.send(send[1], ephemeral=True)
 
+    @app_commands.check(utils.is_allowed)
     @win.command(name="set", description="Set a user's wins to a number.")
     @app_commands.describe(
         member="The user to set wins for", amount="The amount to set"
