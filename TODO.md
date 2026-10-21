@@ -17,10 +17,9 @@ Achievement candidates channel?
 
 # TODOs
 
-- Switch to decorators for role checks
 - ACHIEVEMENTS!!
 - Switch from logging to logguru -> Actual logging
-- Make config reloadable
+- Add more commands for cog/config manipulation
 - (Bot close)
 - (Add win announcement)
 
