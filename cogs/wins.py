@@ -247,10 +247,12 @@ class Hint_pinning(commands.Cog):
         logging.info("Cog 'hint_pinning' loaded.")
 
     async def cog_load(self):
-        bus.on("win")(self.bus_on_win)
+        bus.on("win")(self.update_winner)
+        bus.on("win")(self.unpin_hints)
 
     async def cog_unload(self):
-        bus.unsubscribe("win", self.bus_on_win)
+        bus.unsubscribe("win", self.update_winner)
+        bus.unsubscribe("win", self.unpin_hints)
 
     @commands.Cog.listener()
     async def on_message(self, message: discord.Message):
@@ -263,14 +265,16 @@ class Hint_pinning(commands.Cog):
             pins.append(message.id)
             await db.support.set("pinned_messages", pins)
 
-    async def _update_winner(self, member: discord.Member):
+    async def update_winner(self, member: async_event_bus.EventContext):
+        member = member.args[0]
+        assert isinstance(member, discord.Member)
         try:
             await perform_updates(member, 1)
         except LoggableError as error:
             ...  # TODO: Handle error
 
     @staticmethod
-    async def _unpin_hints():
+    async def unpin_hints(ctx: async_event_bus.EventContext):
         channel = await utils.get_channel(config.channels["guess"])
         assert isinstance(channel, discord.abc.Messageable)
         messages = await db.support.get("pinned_messages", default=[])
@@ -279,12 +283,6 @@ class Hint_pinning(commands.Cog):
             if msg:
                 await msg.unpin()  # MAYBE: Handle rate limits
         await db.support.set("pinned_messages", [])
-        # except (discord.NotFound, discord.HTTPException):
-        #    pass
-
-    async def bus_on_win(self, ctx: async_event_bus.EventContext):
-        await self._update_winner(ctx.args[0])
-        await self._unpin_hints()
 
 
 async def setup(bot):
