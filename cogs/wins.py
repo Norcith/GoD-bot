@@ -265,9 +265,9 @@ class Hint_pinning(commands.Cog):
 
     async def _update_winner(self, member: discord.Member):
         try:
-            send = await perform_updates(None, member, 1)
-        except LoggableError as e:
-            ...
+            await perform_updates(member, 1)
+        except LoggableError as error:
+            ...  # TODO: Handle error
 
     @staticmethod
     async def _unpin_hints():
