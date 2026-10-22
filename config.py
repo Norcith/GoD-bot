@@ -20,7 +20,7 @@ cogs = [
 
 app_commands_choices = {"dev": {"Reload all extensions": "reload"}}
 
-table_defaults = {"advancements": ["dreamcrusher_last_winner"]}
+table_defaults = {"advancements": []}
 
 
 channels = {

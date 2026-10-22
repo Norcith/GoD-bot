@@ -53,9 +53,9 @@ class DynamicTable:
         self.columns = columns
 
     async def init(self):
-        await self.conn.execute(
-            f"CREATE TABLE IF NOT EXISTS {self.name} (user TEXT PRIMARY KEY, {', '.join(i + ' TEXT' for i in self.columns)})",
-        )
+        extra = ", ".join(i + " TEXT" for i in self.columns)
+        sql = f"CREATE TABLE IF NOT EXISTS {self.name} (user TEXT PRIMARY KEY{', ' + extra if extra else ''})"
+        await self.conn.execute(sql)
         await self.conn.commit()
         cursor = await self.conn.execute(f"PRAGMA table_info({self.name})")
         existing = [row[1] for row in await cursor.fetchall()]
