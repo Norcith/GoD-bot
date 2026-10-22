@@ -9,11 +9,9 @@ Achievement candidates channel?
 
 # FIXMEs
 
-- Check if new decorator works
-- **/dev permission check not working**
-- (Interaction sync problem)
-
 # TESTs
+
+- Check if new decorator works
 
 # TODOs
 

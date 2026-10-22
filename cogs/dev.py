@@ -18,7 +18,6 @@ class DevTools(commands.Cog):
         self.bot = bot
         logging.info("Cog 'dev' loaded.")
 
-    @commands.is_owner()
     @app_commands.command(name="dev", description="Owner-only bot-related commands")
     @app_commands.describe(action="The action to run")
     @app_commands.choices(
@@ -28,6 +27,10 @@ class DevTools(commands.Cog):
         ]
     )
     async def dev(self, interaction: discord.Interaction, action: str):
+        if interaction.user.id != config.owner_id:
+            await interaction.response.send_message("Who do you think you are")
+            return  # TODO: doxx users trying to use it
+
         match action:
             case "reload":
                 success = True
