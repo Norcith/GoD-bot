@@ -10,10 +10,10 @@ import utils
 from objects import *
 
 
-async def upd_achievement(
+async def achieve(
     member: discord.Member,
     achievement: discord.Role,
-    revoke: bool,
+    revoke: bool = False,
     announce: bool = True,
 ):
     adv_id = achievement.id
@@ -97,7 +97,7 @@ class Achievement_commands(commands.Cog):
     ):
         await interaction.response.defer(ephemeral=True)
         try:
-            await upd_achievement(member, achievement, False, announce)
+            await achieve(member, achievement, False, announce)
             await interaction.followup.send(
                 "Achievement sucessfully granted.",
                 ephemeral=True,
@@ -124,7 +124,7 @@ class Achievement_commands(commands.Cog):
     ):
         await interaction.response.defer(ephemeral=True)
         try:
-            await upd_achievement(member, achievement, True, False)
+            await achieve(member, achievement, True, False)
             await interaction.followup.send(
                 "Achievement sucessfully revoked.",
                 ephemeral=True,

@@ -277,7 +277,7 @@ class Hint_pinning(commands.Cog):
         for i in messages:
             msg = await utils.get_message(channel, i)
             if msg:
-                await msg.unpin()
+                await msg.unpin()  # MAYBE: Handle rate limits
         await db.support.set("pinned_messages", [])
         # except (discord.NotFound, discord.HTTPException):
         #    pass

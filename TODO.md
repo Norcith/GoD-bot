@@ -57,7 +57,7 @@ Severely Damaged Target - Win a round in which you guessed at least 15 times - 5
 Patience is key - Win a round with three or more hints in one guess - 25k
 Slow and steady… - Win a round that lasted 7 hints or more - 15k
 
-_Guess AND Die! - Win a round and then don’t send anything in the guess-or-die channel for 24 hours - Nothing_@
+_Guess AND Die! - Win a round and then don’t send anything in the guess-or-die channel for 24 hours - Nothing_
 _@Infected? - Guess frogspawn - Nothing_
 _@Following the meta. - Premove potato (only one achievement will be given per premove session) - Nothing_
 _Those who forget history are doomed to repeat it - Have all of your guesses in a round be mistakes (at least 5)(All guesses must be different)- Nothing_
