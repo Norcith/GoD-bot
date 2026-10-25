@@ -116,7 +116,7 @@ class Achievement_commands(commands.Cog):
         except ReportableError as error:
             await interaction.followup.send(str(error), ephemeral=True)
         except LoggableError as error:
-            message = (self.ERROR_MESSAGES.get(str(error), "An unknown error occured"),)
+            message = self.ERROR_MESSAGES.get(str(error), "An unknown error occured")
             await interaction.followup.send(f"{message}\n{config.error_message}")
 
     @app_commands.check(utils.is_allowed)
@@ -143,7 +143,7 @@ class Achievement_commands(commands.Cog):
         except ReportableError as error:
             await interaction.followup.send(str(error), ephemeral=True)
         except LoggableError as error:
-            message = (self.ERROR_MESSAGES.get(str(error), "An unknown error occured"),)
+            message = self.ERROR_MESSAGES.get(str(error), "An unknown error occured")
             await interaction.followup.send(f"{message}\n{config.error_message}")
 
 
