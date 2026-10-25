@@ -49,7 +49,7 @@ async def achieve(
         # Update role
         try:
             await member.remove_roles(role)
-        except (discord.HTTPException, discord.Forbidden):
+        except discord.HTTPException:
             raise LoggableError("role")
 
     else:
@@ -66,7 +66,7 @@ async def achieve(
         # Update role
         try:
             await member.add_roles(role)
-        except (discord.HTTPException, discord.Forbidden):
+        except discord.HTTPException:
             raise LoggableError("role")
 
     # Announce achievement

@@ -64,7 +64,7 @@ async def perform_updates(member: discord.Member, amount: int):
         await member.add_roles(*objs_add)
         await member.remove_roles(*objs_remove)
 
-    except (discord.HTTPException, discord.Forbidden):
+    except discord.HTTPException:
         raise LoggableError(
             "Neither the xp nor the roles have been updated due to an issue with the latter. The win count has been internally updated."
         )
