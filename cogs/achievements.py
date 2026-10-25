@@ -84,7 +84,7 @@ class Achievement_commands(commands.Cog):
         logging.info("Cog 'achievement_commands' loaded.")
 
     achievement = app_commands.Group(
-        name="acheviement", description="Grant or revoke an achievement"
+        name="acheivement", description="Grant or revoke an achievement"
     )
 
     ERROR_MESSAGES: ClassVar[dict[str, str]] = {
