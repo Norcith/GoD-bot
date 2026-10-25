@@ -24,14 +24,17 @@ def get_win_treshold(win_count: int, thresholds: list[int]) -> int:
 
 
 async def perform_updates(member: discord.Member, amount: int):
-    add = amount >= 0
 
     wins = await db.wins.get(member.id, default=0)
-    wins += amount
-    await db.wins.set(member.id, wins)
+    new_wins = wins + amount
+    if new_wins < 0:
+        raise ReportableError(
+            f"This user's win count can only be decreased by up to {wins}"
+        )
+    await db.wins.set(member.id, new_wins)
 
     thresholds = sorted(config.winroles.keys())  # All win roles counts
-    idx = get_win_treshold(wins, thresholds)  # Max role the user has
+    idx = get_win_treshold(new_wins, thresholds)  # Max role the user has
     current_roles = {role.id for role in member.roles}  # Current roles
     desired_roles = set(config.winroles.values())  # All role ids
 
