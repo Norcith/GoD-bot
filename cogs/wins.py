@@ -2,6 +2,7 @@
 # Leaderboard generation, win commands and hint pin/unpin
 # TEST: Everything
 import logging
+from bisect import bisect_right
 
 import async_event_bus
 import discord
@@ -19,11 +20,7 @@ def get_win_treshold(win_count: int, thresholds: list[int]) -> int:
     """
     NOTE: Tresholds must be sorted
     """
-    result = 0
-    for i, treshold in enumerate(thresholds):
-        if win_count >= treshold:
-            result = i
-    return result
+    return bisect_right(thresholds, win_count) - 1  # -1 means below the first threshold
 
 
 async def perform_updates(member: discord.Member, amount: int):
