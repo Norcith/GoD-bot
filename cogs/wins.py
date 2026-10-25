@@ -241,18 +241,11 @@ class Win_commands(commands.Cog):
         await self.run_and_handle(interaction, member, calculated_amount)
 
 
-class Hint_pinning(commands.Cog):
+class Hint_pinning(BusCog):
     def __init__(self, bot):
         self.bot = bot
+        self.BUS_HANDLERS = {"win": [self.update_winner, self.unpin_hints]}
         logging.info("Cog 'hint_pinning' loaded.")
-
-    async def cog_load(self):
-        bus.on("win")(self.update_winner)
-        bus.on("win")(self.unpin_hints)
-
-    async def cog_unload(self):
-        bus.unsubscribe("win", self.update_winner)
-        bus.unsubscribe("win", self.unpin_hints)
 
     @commands.Cog.listener()
     async def on_message(self, message: discord.Message):

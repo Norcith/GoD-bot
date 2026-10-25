@@ -136,7 +136,7 @@ class Achievement_commands(commands.Cog):
             await interaction.followup.send(f"{message}\n{config.error_message}")
 
 
-class Achievements(commands.Cog):
+class Achievements(BusCog):
     def __init__(self, bot):
         self.bot = bot
 
