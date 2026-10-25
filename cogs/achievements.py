@@ -150,7 +150,7 @@ class Achievement_commands(commands.Cog):
 class Achievements(BusCog):
     def __init__(self, bot):
         self.bot = bot
-        self.BUS_HANDLERS = {"win": [(self.winstreaks, 2)]}
+        self.BUS_HANDLERS = {"win": [(self.winstreaks, 2), self.pure_genius]}
         logging.info("Cog 'achievements' loaded.")
 
     @staticmethod
@@ -182,6 +182,12 @@ class Achievements(BusCog):
 
         await db.support.set("adv.win_streak", new_streak)
         await db.support.set("adv.last_winner", winner_id)
+
+    async def pure_genius(
+        self, ctx: EventContext
+    ):  # WARNING: Relies on pinned_messages list
+        if not (await db.support.get("pinned_messages", [])):
+            await self.grant(ctx.args[0], "puregeniusstrategy")
 
 
 async def setup(bot):

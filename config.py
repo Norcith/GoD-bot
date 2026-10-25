@@ -62,6 +62,12 @@ achievements = {
         "id": 1500514622397218977,
         "rarity": 1,
     },
+    "puregeniusstrategy": {
+        "label": "Pure. Genius. Strategy.",
+        "xp": 40,
+        "id": 1500514658484748440,
+        "rarity": 2,
+    },
 }
 
 win_xp = 10000

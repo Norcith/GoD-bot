@@ -29,7 +29,7 @@ Achievement candidates channel?
 - ~~Let others win! - Win back to back to back - 20k~~
 - ~~Dreamcrusher - Break someone’s back to back streak - 10k~~
 
-- Pure. Genius. Strategy. - Win with a premove - 40k
+- ~~Pure. Genius. Strategy. - Win with a premove - 40k~~
 - Frenzy - Premove 5 times in one round - 10k
 
 - Flawless - Get a streak of 8 guesses without any inaccuracies, mistakes or blunders - 5k
