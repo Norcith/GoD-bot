@@ -16,7 +16,7 @@ advancements = None
 
 async def init():
     global conn
-    global wins, support
+    global wins, support, advancements
 
     DB_PATH = os.path.join(os.path.dirname(__file__), "bot.db")
     conn = await aiosqlite.connect(DB_PATH)
