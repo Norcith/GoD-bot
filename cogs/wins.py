@@ -71,7 +71,7 @@ async def perform_updates(member: discord.Member, amount: int):
 
     try:
         await utils.addxp(member.id, config.win_xp * amount)
-    except (discord.HTTPException, discord.Forbidden):
+    except RuntimeError:
         raise LoggableError(
             "The roles have been updated, but the xp hasn't. The win count has been internally updated."
         )
