@@ -7,16 +7,25 @@ from discord.ext import commands
 
 import config
 import utils
-from objects import *
+from objects import *  # noqa: F401, RUF100  # noqa: F401, RUF100
+from utils import log  # noqa: F401, RUF100  # noqa: F401, RUF100
 
 
 async def achieve(
     member: discord.Member,
-    achievement: discord.Role,
+    achievement: discord.Role | int | str,
     revoke: bool = False,
     announce: bool = True,
 ):
-    adv_id = achievement.id
+    role = achievement
+    if isinstance(role, str):
+        role = config.achievements[role]["id"]
+    if isinstance(role, int):
+        role = await utils.get_role(role)
+        if role is None:
+            raise LoggableError("role")
+
+    adv_id = role.id
     # Check if role is valid
     try:
         data = config.achievements[config.achievements_reverted[adv_id]]
@@ -37,7 +46,7 @@ async def achieve(
 
         # Update role
         try:
-            await member.remove_roles(achievement)
+            await member.remove_roles(role)
         except (discord.HTTPException, discord.Forbidden):
             raise LoggableError("role")
 
@@ -54,7 +63,7 @@ async def achieve(
 
         # Update role
         try:
-            await member.add_roles(achievement)
+            await member.add_roles(role)
         except (discord.HTTPException, discord.Forbidden):
             raise LoggableError("role")
 
