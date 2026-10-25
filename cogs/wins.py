@@ -119,6 +119,8 @@ class LeaderBoardView(discord.ui.LayoutView):
             if wins <= 0:
                 continue
             idx = get_win_treshold(wins, thresholds)
+            if idx < 0:
+                continue
             groups[idx].append(user)
 
         body = []
