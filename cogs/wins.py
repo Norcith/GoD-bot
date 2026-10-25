@@ -70,12 +70,11 @@ async def perform_updates(member: discord.Member, amount: int):
         )
 
     try:
-        if add:
-            await utils.addxp(member.id, config.win_xp)
-        else:
-            await utils.addxp(member.id, -config.win_xp)
+        await utils.addxp(member.id, config.win_xp * amount)
     except (discord.HTTPException, discord.Forbidden):
-        raise ReportableError("The roles have been updated, but the xp hasn't")
+        raise LoggableError(
+            "The roles have been updated, but the xp hasn't. The win count has been internally updated."
+        )
 
 
 class LeaderBoardView(discord.ui.LayoutView):
