@@ -65,8 +65,8 @@ async def perform_updates(member: discord.Member, amount: int):
         await member.remove_roles(*objs_remove)
 
     except (discord.HTTPException, discord.Forbidden):
-        raise ReportableError(
-            "Neither the xp nor the roles have been updated due to an issue with the latter"
+        raise LoggableError(
+            "Neither the xp nor the roles have been updated due to an issue with the latter. The win count has been internally updated."
         )
 
     try:
@@ -187,10 +187,10 @@ class Win_commands(commands.Cog):
             await perform_updates(member, amount)
             await interaction.followup.send("Operation completed successfully.")
 
-        except ReportableError as e:
+        except (ReportableError, LoggableError) as error:
             await interaction.followup.send(
-                "The win count has been internally updated, but the user hass only been partially affected:"
-                + f"```{e}```"
+                "There was an error while updating the user's wins:"
+                + f"```{error}```"
                 + config.error_message
             )
 
@@ -222,6 +222,7 @@ class Win_commands(commands.Cog):
         member: discord.Member,
         amount: app_commands.Range[int, -100, 100] = 1,
     ):
+
         await self.run_and_handle(interaction, member, amount)
 
     @app_commands.check(utils.is_allowed)
