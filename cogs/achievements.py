@@ -2,10 +2,12 @@ import logging
 from typing import ClassVar
 
 import discord
+from async_event_bus import EventContext
 from discord import app_commands
 from discord.ext import commands
 
 import config
+import database.tables as db
 import utils
 from objects import *  # noqa: F401, RUF100  # noqa: F401, RUF100
 from utils import log  # noqa: F401, RUF100  # noqa: F401, RUF100
@@ -148,6 +150,38 @@ class Achievement_commands(commands.Cog):
 class Achievements(BusCog):
     def __init__(self, bot):
         self.bot = bot
+        self.BUS_HANDLERS = {"win": [(self.winstreaks, 2)]}
+        logging.info("Cog 'achievements' loaded.")
+
+    @staticmethod
+    async def grant(winner: discord.Member, achievement: str):
+        try:
+            await achieve(winner, achievement)
+        except ReportableError:
+            return
+        except LoggableError:
+            ...  # TODO: Handle error
+
+    async def winstreaks(self, ctx: EventContext):
+        winner = ctx.args[0]
+        winner_id = winner.id
+        streak = await db.support.get("adv.win_streak", 0)
+        last_winner = await db.support.get("adv.last_winner")
+        new_streak = streak + 1
+
+        if winner_id == last_winner:
+            # Checks are lowered by 1 since winstreak hasn't been incremented yet
+            if streak == 1:
+                await self.grant(winner, "backtoback")
+            if streak == 2:
+                await self.grant(winner, "letotherswin")
+        else:
+            new_streak = 1
+            if streak >= 2:
+                await self.grant(winner, "dreamcrusher")
+
+        await db.support.set("adv.win_streak", new_streak)
+        await db.support.set("adv.last_winner", winner_id)
 
 
 async def setup(bot):

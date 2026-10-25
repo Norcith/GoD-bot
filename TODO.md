@@ -25,9 +25,9 @@ Achievement candidates channel?
 
 ## Achievements:
 
-- Back to back! - Win back to back - 10k
-- Let others win! - Win back to back to back - 20k
-- Dreamcrusher - Break someone’s back to back streak - 10k
+- ~~Back to back! - Win back to back - 10k~~
+- ~~Let others win! - Win back to back to back - 20k~~
+- ~~Dreamcrusher - Break someone’s back to back streak - 10k~~
 
 - Pure. Genius. Strategy. - Win with a premove - 40k
 - Frenzy - Premove 5 times in one round - 10k
