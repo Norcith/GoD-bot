@@ -189,7 +189,7 @@ class Win_commands(commands.Cog):
             await perform_updates(member, amount)
             await interaction.followup.send("Operation completed successfully.")
 
-        except (ReportableError, LoggableError) as error:
+        except LoggableError as error:
             await interaction.followup.send(
                 "There was an error while updating the user's wins:"
                 + f"```{error}```"

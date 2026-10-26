@@ -2,10 +2,11 @@ import logging
 
 import aiohttp
 import discord
+from discord import app_commands
 
 import config
 from database.tables import init as init_db
-from objects import bot
+from objects import ReportableError, bot
 
 
 @bot.event
@@ -35,6 +36,30 @@ async def setup_hook():
     await bot.tree.sync()
     # await bot.tree.sync(guild=discord.Object(config.guild_id))
     logging.info("Commands synced")
+
+
+@bot.tree.error
+async def on_app_command_error(
+    interaction: discord.Interaction, e: app_commands.AppCommandError
+):
+    error = e
+    if isinstance(e, app_commands.CommandInvokeError):
+        error = e.original  # get the actual error
+
+    if isinstance(error, app_commands.CheckFailure):
+        message = "❌ You can't use this command"
+
+    elif isinstance(error, ReportableError):
+        message = str(error)
+
+    else:
+        logging.error(f"Unhandled error: {str(error)}")
+        message = "❌ An unknown error occured\n" + config.error_message
+
+    if interaction.response.is_done():
+        await interaction.followup.send(message, ephemeral=True)
+    else:
+        await interaction.response.send_message(message, ephemeral=True)
 
 
 bot.run(config.bot_token)

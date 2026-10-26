@@ -1,6 +1,7 @@
 
 # Notes:
 
+- Only ReportableError and predicate checks are handled automatically GENERATED FROM A COMMAND
 - Guesses ≠ Premoves
 - Guess detection = Reactions ≠ Messages
 - No user inputs in SQL f-strings (duh)

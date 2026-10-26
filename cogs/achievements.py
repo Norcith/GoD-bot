@@ -113,8 +113,6 @@ class Achievement_commands(commands.Cog):
                 "Achievement sucessfully granted.",
                 ephemeral=True,
             )
-        except ReportableError as error:
-            await interaction.followup.send(str(error), ephemeral=True)
         except LoggableError as error:
             message = self.ERROR_MESSAGES.get(str(error), "An unknown error occured")
             await interaction.followup.send(f"{message}\n{config.error_message}")
@@ -140,8 +138,6 @@ class Achievement_commands(commands.Cog):
                 "Achievement sucessfully revoked.",
                 ephemeral=True,
             )
-        except ReportableError as error:
-            await interaction.followup.send(str(error), ephemeral=True)
         except LoggableError as error:
             message = self.ERROR_MESSAGES.get(str(error), "An unknown error occured")
             await interaction.followup.send(f"{message}\n{config.error_message}")
