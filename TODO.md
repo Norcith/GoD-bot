@@ -1,4 +1,3 @@
-Achievement candidates channel?
 
 # Notes:
 
@@ -6,6 +5,10 @@ Achievement candidates channel?
 - Guess detection = Reactions ≠ Messages
 - No user inputs in SQL f-strings (duh)
 - Use Messageables when possible
+
+# DRAFTs:
+- Achievement candidates channel?
+- When logging, maybe use same output/handling pattern for reportableerror and loggableerror
 
 # FIXMEs
 
