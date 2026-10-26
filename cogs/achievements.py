@@ -161,8 +161,8 @@ class Achievements(BusCog):
     async def winstreaks(self, ctx: EventContext):
         winner = ctx.args[0]
         winner_id = winner.id
-        streak = await db.support.get("adv.win_streak", 0)
-        last_winner = await db.support.get("adv.last_winner")
+        streak = await db.support.get("win_streak", 0)
+        last_winner = await db.support.get("last_winner", 0)
         new_streak = streak + 1
 
         if winner_id == last_winner:
@@ -176,8 +176,8 @@ class Achievements(BusCog):
             if streak >= 2:
                 await self.grant(winner, "dreamcrusher")
 
-        await db.support.set("adv.win_streak", new_streak)
-        await db.support.set("adv.last_winner", winner_id)
+        await db.support.set("win_streak", new_streak)
+        await db.support.set("last_winner", winner_id)
 
     async def pure_genius(
         self, ctx: EventContext
