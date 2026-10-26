@@ -261,7 +261,9 @@ class Hint_pinning(BusCog):
             await db.support.set("pinned_messages", pins)
 
     async def update_winner(self, member: async_event_bus.EventContext):
-        member = member.args[0]
+        args = member.args
+        await db.support.set("last_win_msg", args[1])
+        member = args[0]
         assert isinstance(member, discord.Member)
         try:
             await perform_updates(member, 1)
