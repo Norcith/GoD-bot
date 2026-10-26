@@ -57,4 +57,5 @@ async def on_app_command_error(
         await interaction.response.send_message(message, ephemeral=True)
 
 
-bot.run(config.bot_token)
+if __name__ == "__main__":
+    bot.run(config.bot_token)
