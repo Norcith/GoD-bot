@@ -260,6 +260,7 @@ class Hint_pinning(BusCog):
             pins.append(message.id)
             await db.support.set("pinned_messages", pins)
 
+    @utils.needs_member
     async def update_winner(self, member: async_event_bus.EventContext):
         args = member.args
         await db.support.set("last_win_msg", args[1])

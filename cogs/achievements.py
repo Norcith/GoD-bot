@@ -158,27 +158,30 @@ class Achievements(BusCog):
         except LoggableError:
             ...  # TODO: Handle error
 
+    # NOTE: @needs_member equivalent handled within function
     async def winstreaks(self, ctx: EventContext):
         winner = ctx.args[0]
-        winner_id = winner.id
+        winner_id = winner.id if winner else 0
         streak = await db.support.get("win_streak", 0)
         last_winner = await db.support.get("last_winner", 0)
         new_streak = streak + 1
 
-        if winner_id == last_winner:
-            # Checks are lowered by 1 since winstreak hasn't been incremented yet
-            if streak == 1:
-                await self.grant(winner, "backtoback")
-            if streak == 2:
-                await self.grant(winner, "letotherswin")
-        else:
-            new_streak = 1
-            if streak >= 2:
-                await self.grant(winner, "dreamcrusher")
+        if winner:
+            if winner_id == last_winner:
+                # Checks are lowered by 1 since winstreak hasn't been incremented yet
+                if streak == 1:
+                    await self.grant(winner, "backtoback")
+                if streak == 2:
+                    await self.grant(winner, "letotherswin")
+            else:
+                new_streak = 1
+                if streak >= 2:
+                    await self.grant(winner, "dreamcrusher")
 
         await db.support.set("win_streak", new_streak)
         await db.support.set("last_winner", winner_id)
 
+    @utils.needs_member
     async def pure_genius(
         self, ctx: EventContext
     ):  # WARNING: Relies on pinned_messages list

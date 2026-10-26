@@ -1,3 +1,4 @@
+import functools
 import logging
 from dataclasses import is_dataclass
 
@@ -104,6 +105,16 @@ async def is_allowed(interaction: discord.Interaction) -> bool:
     return member.guild_permissions.administrator or any(
         r.id == config.roles["host"] for r in member.roles
     )
+
+
+def needs_member(func):
+    @functools.wraps(func)
+    async def wrapper(self, ctx):
+        if ctx.args[0] is None:
+            return
+        await func(self, ctx)
+
+    return wrapper
 
 
 ###################
