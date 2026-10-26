@@ -1,3 +1,4 @@
+*.db-journal
 bot.db
 .vscode
 Archive.zip
