@@ -18,7 +18,9 @@ cogs = [
     "cogs.events",
 ]
 
-app_commands_choices = {"dev": {"Reload all extensions": "reload"}}
+app_commands_choices = {
+    "dev": {"Reload all extensions": "reload", "Shutdown bot": "stop"}
+}
 
 table_defaults = {"advancements": []}
 

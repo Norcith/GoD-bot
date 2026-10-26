@@ -1,11 +1,10 @@
 import logging
 
-import aiohttp
 import discord
 from discord import app_commands
 
 import config
-from database.tables import init as init_db
+import database.tables as db
 from objects import ReportableError, bot
 
 
@@ -14,28 +13,24 @@ async def on_ready():
     logging.info("Bot online")
 
 
-""" @bot.event
-async def close():
-    await bot.session.close()
-    logging.warning("Bot offline") """
+async def init_db():
+    await db.init()
 
 
-@bot.event
-async def setup_hook():
-    logging.basicConfig(level=15)
-    logging.addLevelName(15, "P-DEBUG")
-
-    await init_db()
-
-    bot.session = aiohttp.ClientSession()  # pyright: ignore ( reportAttributeAccessIssue)
-
-    for i in config.cogs:
-        await bot.load_extension(i)
-
+async def load_cogs():
+    for ext in config.cogs:
+        await bot.load_extension(ext)
     bot.tree.clear_commands(guild=discord.Object(config.guild_id))
     await bot.tree.sync()
-    # await bot.tree.sync(guild=discord.Object(config.guild_id))
-    logging.info("Commands synced")
+
+
+async def stop_db():
+    if db.conn is not None:
+        await db.conn.close()
+
+
+bot.startup_hooks += [init_db, load_cogs]  # DB before cogs, since cogs use it
+bot.shutdown_hooks.append(stop_db)
 
 
 @bot.tree.error

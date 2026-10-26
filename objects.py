@@ -1,23 +1,29 @@
+import aiohttp
 import discord
 from async_event_bus import EventBus, ExceptionStrategy
 from discord.ext import commands
 
-intents = discord.Intents.default()
-intents.reactions = True
-intents.members = True
-intents.message_content = True
 
-bot = commands.Bot(intents=intents, command_prefix="!")
+class AmazingBot(commands.Bot):
+    session: aiohttp.ClientSession | None
 
-bus = EventBus(exception_strategy=ExceptionStrategy.RAISE)  # HACK: Modules using the logger are imported through discord-py's auto cog importing         #fmt: skip
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)  # whatever that does
+        self.session = None
+        self.startup_hooks = []
+        self.shutdown_hooks = []
 
+    async def setup_hook(self):
+        self.session = aiohttp.ClientSession()
+        for hook in self.startup_hooks:
+            await hook()
 
-class ReportableError(Exception):
-    pass
-
-
-class LoggableError(Exception):
-    pass
+    async def close(self):
+        for hook in self.shutdown_hooks:
+            await hook()
+        if self.session is not None:
+            await self.session.close()
+        await super().close()
 
 
 class BusCog(commands.Cog):
@@ -39,3 +45,20 @@ class BusCog(commands.Cog):
                 if isinstance(h, tuple):
                     h = h[0]
                 bus.unsubscribe(event, h)
+
+
+class ReportableError(Exception):
+    pass
+
+
+class LoggableError(Exception):
+    pass
+
+
+intents = discord.Intents.default()
+intents.reactions = True
+intents.members = True
+intents.message_content = True
+bot = AmazingBot(intents=intents, command_prefix="!")
+
+bus = EventBus(exception_strategy=ExceptionStrategy.RAISE)  # HACK: Modules using the logger are imported through discord-py's auto cog importing         #fmt: skip

@@ -46,6 +46,10 @@ class DevTools(commands.Cog):
                     ephemeral=True,
                 )
 
+            case "stop":
+                await interaction.response.send_message("Shutting bot down...")
+                await self.bot.close()
+
             case _:
                 await interaction.response.send_message(
                     "Unknown command", ephemeral=True

@@ -24,8 +24,6 @@
 - Switch from logging to logguru -> Actual logging
 - Add more commands for cog/config manipulation
 - (Add a lock for db operations)
-- (Bot close)
-- (Add win announcement)
 
 ## Achievements:
 
