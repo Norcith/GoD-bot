@@ -246,7 +246,7 @@ class Win_commands(commands.Cog):
 class Hint_pinning(BusCog):
     def __init__(self, bot):
         self.bot = bot
-        self.BUS_HANDLERS = {"win": [self.update_winner, self.unpin_hints]}
+        self.BUS_HANDLERS = {"win": [self.update_winner, (self.unpin_hints, 0)]}
         logging.info("Cog 'hint_pinning' loaded.")
 
     @commands.Cog.listener()
