@@ -268,6 +268,8 @@ class Hint_pinning(BusCog):
         assert isinstance(member, discord.Member)
         try:
             await perform_updates(member, 1)
+        except ReportableError:
+            pass
         except LoggableError as error:
             ...  # TODO: Handle error
 
