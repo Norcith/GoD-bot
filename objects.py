@@ -19,11 +19,11 @@ class AmazingBot(commands.Bot):
             await hook()
 
     async def close(self):
+        await super().close()
         for hook in self.shutdown_hooks:
             await hook()
         if self.session is not None:
             await self.session.close()
-        await super().close()
 
 
 class BusCog(commands.Cog):
