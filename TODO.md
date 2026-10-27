@@ -1,5 +1,12 @@
+When you raise LoggableError("role") inside an except, write except discord.HTTPException as e: raise LoggableError("role") from e. from e keeps the original traceback attached, so the handler’s logging.error(..., exc_info=error) shows the real cause. Use one convention: ReportableError for “your input was wrong”, LoggableError for “something broke”, and both in the handler above.
+
 
 # Notes:
+
+- Weights: 
+  - Win:
+    - 0: Doesn't require hints
+    - 2: Generates data that may be necessary to others
 
 - Only ReportableError and predicate checks are handled automatically GENERATED FROM A COMMAND
 - Guesses ≠ Premoves

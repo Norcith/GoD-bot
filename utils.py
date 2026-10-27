@@ -7,7 +7,7 @@ import config
 from objects import bot
 
 #################
-# GET FUNCTIONS #
+# # Get functions
 #################
 
 
@@ -94,10 +94,11 @@ async def get_role(role_id: int) -> discord.Role | None:
 
 
 ##############
-# PREDICATES #
+# # Decorators
 ##############
 
 
+# Should be used with @app_commands.check()
 async def is_allowed(interaction: discord.Interaction) -> bool:
     member = await get_member(interaction.user.id)
     assert member is not None
