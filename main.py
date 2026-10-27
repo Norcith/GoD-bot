@@ -1,7 +1,6 @@
-import logging
-
 import discord
 from discord import app_commands
+from loguru import logger
 
 import config
 import database.tables as db
@@ -10,7 +9,7 @@ from objects import ReportableError, bot
 
 @bot.event
 async def on_ready():
-    logging.info("Bot online")
+    logger.success("Bot online")
 
 
 async def init_db():
@@ -48,7 +47,7 @@ async def on_app_command_error(
         message = str(error)
 
     else:
-        logging.error(f"Unhandled error: {str(error)}")
+        logger.log("ALERT", f"Unhandled error: {str(error)}")
         message = "❌ An unknown error occured\n" + config.error_message
 
     if interaction.response.is_done():

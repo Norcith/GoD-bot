@@ -1,13 +1,13 @@
 # Win-related commands (shared helpers)
 # Leaderboard generation, win commands and hint pin/unpin
 # TEST: Everything
-import logging
 from bisect import bisect_right
 
 import async_event_bus
 import discord
 from discord import app_commands
 from discord.ext import commands
+from loguru import logger
 
 import config
 import database.tables as db
@@ -140,7 +140,7 @@ class LeaderBoardView(discord.ui.LayoutView):
 class Leaderboard(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-        logging.info("Cog 'leaderboard' loaded.")
+        logger.success("Cog 'leaderboard' loaded.")
 
     @app_commands.check(utils.is_allowed)
     @app_commands.command(
@@ -169,14 +169,14 @@ class Leaderboard(commands.Cog):
                 "Operation completed successfully", ephemeral=True
             )
         except Exception:
-            logging.exception("Manual leaderboard update failed")
+            logger.exception("Manual leaderboard update failed")
             await interaction.followup.send("❌ An error occurred", ephemeral=True)
 
 
 class Win_commands(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-        logging.info("Cog 'win_commands' loaded.")
+        logger.success("Cog 'win_commands' loaded.")
 
     win = app_commands.Group(name="wins", description="View or edit a user's wins")
 
@@ -247,7 +247,7 @@ class Hint_pinning(BusCog):
     def __init__(self, bot):
         self.bot = bot
         self.BUS_HANDLERS = {"win": [self.update_winner, (self.unpin_hints, 0)]}
-        logging.info("Cog 'hint_pinning' loaded.")
+        logger.success("Cog 'hint_pinning' loaded.")
 
     @commands.Cog.listener()
     async def on_message(self, message: discord.Message):

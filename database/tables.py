@@ -1,7 +1,7 @@
-import logging
 import os
 
 import aiosqlite
+from loguru import logger
 
 import config
 
@@ -30,4 +30,4 @@ async def init():
     await wins.init()
     await advancements.init()
 
-    logging.info("Database initialized")
+    logger.success("Database initialized")

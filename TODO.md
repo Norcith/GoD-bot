@@ -18,12 +18,12 @@
 - Check if new decorator works
 
 # TODOs
-
+- Add a lock for db operations
+- INtercept discord.py logs and send them to loguru
 - ACHIEVEMENTS!!
-- Add a reset command for achievements
-- Switch from logging to logguru -> Actual logging
+- Add a reset command for achievements and other db stuff
+- Actual logging
 - Add more commands for cog/config manipulation
-- (Add a lock for db operations)
 
 ## Achievements:
 

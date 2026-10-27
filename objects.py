@@ -1,7 +1,10 @@
+import sys
+
 import aiohttp
 import discord
 from async_event_bus import EventBus, ExceptionStrategy
 from discord.ext import commands
+from loguru import logger
 
 
 class AmazingBot(commands.Bot):
@@ -60,5 +63,10 @@ intents.reactions = True
 intents.members = True
 intents.message_content = True
 bot = AmazingBot(intents=intents, command_prefix="!")
+
+logger.remove()
+logger.level("ALERT", 35, "<red><bold>")
+logger.add(sys.stderr, level=20)
+# logger.add(test, level=30, format="{message}", enqueue=True)
 
 bus = EventBus(exception_strategy=ExceptionStrategy.RAISE)  # HACK: Modules using the logger are imported through discord-py's auto cog importing         #fmt: skip

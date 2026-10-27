@@ -1,7 +1,6 @@
-import logging
-
 import discord
 from discord.ext import commands
+from loguru import logger
 
 import config
 import database.tables as db
@@ -12,7 +11,7 @@ from objects import bus
 class Event_listeners(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-        logging.info("Cog 'events' loaded.")
+        logger.success("Cog 'events' loaded.")
 
     @commands.Cog.listener()
     async def on_raw_reaction_add(self, payload: discord.RawReactionActionEvent):

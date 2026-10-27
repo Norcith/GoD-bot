@@ -5,6 +5,7 @@ import discord
 from async_event_bus import EventContext
 from discord import app_commands
 from discord.ext import commands
+from loguru import logger
 
 import config
 import database.tables as db
@@ -81,7 +82,7 @@ async def achieve(
 class Achievement_commands(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
-        logging.info("Cog 'achievement_commands' loaded.")
+        logger.success("Cog 'achievement_commands' loaded.")
 
     achievement = app_commands.Group(
         name="acheivement", description="Grant or revoke an achievement"
@@ -147,7 +148,7 @@ class Achievements(BusCog):
     def __init__(self, bot):
         self.bot = bot
         self.BUS_HANDLERS = {"win": [(self.winstreaks, 2), self.pure_genius]}
-        logging.info("Cog 'achievements' loaded.")
+        logger.success("Cog 'achievements' loaded.")
 
     @staticmethod
     async def grant(winner: discord.Member, achievement: str):

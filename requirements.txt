@@ -3,3 +3,4 @@ aiosqlite
 async-event-bus
 discord
 dotenv
+loguru

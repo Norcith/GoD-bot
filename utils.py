@@ -1,8 +1,7 @@
 import functools
-import logging
-from dataclasses import is_dataclass
 
 import discord
+from loguru import logger
 
 import config
 from objects import bot
