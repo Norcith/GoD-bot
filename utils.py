@@ -99,11 +99,11 @@ async def get_role(role_id: int) -> discord.Role | None:
 
 
 async def is_allowed(interaction: discord.Interaction) -> bool:
-    member = await get_member(interaction.user.id)
-    assert member is not None
-    return member.guild_permissions.administrator or any(
-        r.id == config.roles["host"] for r in member.roles
     """Should be used with @app_commands.check()"""
+    member = interaction.user
+    return isinstance(member, discord.Member) and (
+        member.guild_permissions.administrator
+        or any(r.id == config.roles["host"] for r in member.roles)
     )
 
 
@@ -135,12 +135,10 @@ async def is_valid(
 
     if correct_count is not None:
         message = await get_message(payload.channel_id, payload.message_id)
-        assert isinstance(message, discord.Message)
-        reaction = any(
+        return isinstance(message, discord.Message) and any(
             r.count == correct_count and getattr(r.emoji, "id", None) == correct_id
             for r in message.reactions
         )
-        return reaction
 
     return True
 
