@@ -19,8 +19,6 @@ async def init_db():
 async def load_cogs():
     for ext in config.cogs:
         await bot.load_extension(ext)
-    bot.tree.clear_commands(guild=discord.Object(config.guild_id))
-    await bot.tree.sync()
 
 
 async def stop_db():
