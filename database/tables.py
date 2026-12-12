@@ -21,8 +21,8 @@ async def init():
     DB_PATH = os.path.join(os.path.dirname(__file__), "bot.db")
     conn = await aiosqlite.connect(DB_PATH)
 
-    support = StaticTable(conn, "main")
-    wins = StaticTable(conn, "wins")
+    support = StaticTable(conn, "main", str)
+    wins = StaticTable(conn, "wins", int)
     advancements = DynamicTable(
         conn, "advancements", config.table_defaults["advancements"]
     )

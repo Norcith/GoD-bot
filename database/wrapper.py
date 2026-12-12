@@ -7,9 +7,10 @@ T = TypeVar("T")
 
 
 class StaticTable:
-    def __init__(self, conn: aiosqlite.Connection, name: str):
+    def __init__(self, conn: aiosqlite.Connection, name: str, key_type):
         self.conn = conn
         self.name = name
+        self.key_type = key_type
 
     async def init(self):
         await self.conn.execute(
@@ -43,7 +44,7 @@ class StaticTable:
     async def dump(self) -> dict:
         cursor = await self.conn.execute(f"SELECT * FROM {self.name}")
         data = await cursor.fetchall()
-        return {i[0]: json.loads(i[1]) for i in data}
+        return {self.key_type(i[0]): json.loads(i[1]) for i in data}
 
 
 class DynamicTable:
