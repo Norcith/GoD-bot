@@ -1,6 +1,6 @@
 aiohttp
 aiosqlite
 async-event-bus
-discord
-dotenv
+discord.py>=2.7
+python-dotenv
 loguru
