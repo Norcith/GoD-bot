@@ -4,7 +4,7 @@ from loguru import logger
 
 import src.database.tables as db
 from src import config
-from src.objects import ReportableError, bot
+from src.objects import DiscordToLoguru, ReportableError, bot
 
 
 @bot.event
@@ -55,4 +55,4 @@ async def on_app_command_error(
 
 
 if __name__ == "__main__":
-    bot.run(config.bot_token)
+    bot.run(config.bot_token, log_handler=DiscordToLoguru())
