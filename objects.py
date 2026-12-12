@@ -6,6 +6,8 @@ from async_event_bus import EventBus, ExceptionStrategy
 from discord.ext import commands
 from loguru import logger
 
+__all__ = ["BusCog", "LoggableError", "ReportableError", "bot", "bus"]
+
 
 class AmazingBot(commands.Bot):
     session: aiohttp.ClientSession | None
