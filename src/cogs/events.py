@@ -27,3 +27,7 @@ class Events(BetterCog):
             for exc in e.exceptions:
                 logger.opt(exception=exc).error(f"'{key}' event failed!")
 
+    @commands.Cog.listener()
+    async def on_raw_reaction_add(self, payload: discord.RawReactionActionEvent):
+        if await utils.is_valid(payload, config.emojis["correct"]["id"]):
+            await self.send_event("win")
