@@ -98,12 +98,12 @@ async def get_role(role_id: int) -> discord.Role | None:
 ##############
 
 
-# Should be used with @app_commands.check()
 async def is_allowed(interaction: discord.Interaction) -> bool:
     member = await get_member(interaction.user.id)
     assert member is not None
     return member.guild_permissions.administrator or any(
         r.id == config.roles["host"] for r in member.roles
+    """Should be used with @app_commands.check()"""
     )
 
 
@@ -126,9 +126,7 @@ async def is_valid(
     correct_channel: int | None = config.channels["guess"],
     correct_count: int | None = 1,
 ) -> bool:
-    """
-    NOTE: Only works with custom emojis
-    """
+    """Only works with custom emojis"""
     if correct_channel is not None and payload.channel_id != correct_channel:
         return False
 
