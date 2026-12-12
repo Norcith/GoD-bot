@@ -3,8 +3,8 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv(override=True, verbose=True)
-bot_token = str(os.getenv("DISCORD_KEY"))
-kiai_token = str(os.getenv("KIAI_KEY"))
+bot_token = str(os.environ["DISCORD_KEY"])
+kiai_token = str(os.environ["KIAI_KEY"])
 
 guild_id = 1497267597631029329
 owner_id = 1165220639460818994
