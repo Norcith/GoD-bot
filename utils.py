@@ -2,7 +2,6 @@ import functools
 
 import aiohttp
 import discord
-from loguru import logger
 
 import config
 from objects import KiaiError, bot

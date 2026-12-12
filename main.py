@@ -47,7 +47,7 @@ async def on_app_command_error(
         message = str(error)
 
     else:
-        logger.log("ALERT", f"Unhandled error: {str(error)}")
+        logger.log("ALERT", f"Unhandled error: {error!s}")
         message = "❌ An unknown error occured\n" + config.error_message
 
     if interaction.response.is_done():
