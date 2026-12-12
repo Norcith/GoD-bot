@@ -22,7 +22,7 @@ app_commands_choices = {
     "dev": {"Reload all extensions": "reload", "Shutdown bot": "stop"}
 }
 
-table_defaults = {"advancements": []}
+table_defaults = {"achievements": []}
 
 
 channels = {
@@ -48,25 +48,25 @@ rarities = ["🟢", "🟡", "🟠", "🔵"]
 achievements = {
     "backtoback": {
         "label": "Back to back!",
-        "xp": 10,
+        "xp_k": 10,
         "id": 1500514541832765501,
         "rarity": 1,
     },
     "letotherswin": {
         "label": "Let others win!",
-        "xp": 20,
+        "xp_k": 20,
         "id": 1500514591568953467,
         "rarity": 2,
     },
     "dreamcrusher": {
         "label": "Dreamcrusher",
-        "xp": 10,
+        "xp_k": 10,
         "id": 1500514622397218977,
         "rarity": 1,
     },
     "puregeniusstrategy": {
         "label": "Pure. Genius. Strategy.",
-        "xp": 40,
+        "xp_k": 40,
         "id": 1500514658484748440,
         "rarity": 2,
     },
@@ -97,12 +97,12 @@ winroles = {
 
 achievements_reverted = {achievements[i]["id"]: i for i in achievements}
 
-winrole_tresholds = [i for i in winroles]
+winrole_thresholds = [i for i in winroles]
 
 error_message = """
 This may be caused by:
 - Missing permissions
 - The requested user or role no longer exists
-- Rate limitting (try again in a few minutes)
+- Rate limiting (try again in a few minutes)
 - A discord internal error
-                """
+"""
