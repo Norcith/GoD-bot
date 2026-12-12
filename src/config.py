@@ -18,13 +18,9 @@ guild_id = 1497267597631029329
 owner_id = 1165220639460818994
 
 
-ignore_cogs = 1
-cogs = [
-    "cogs.dev",
-    "cogs.achievements",
-    "cogs.wins",
-    "cogs.events",
-]
+extensions = ["src.cogs.achievements"]
+disabled_cogs = []
+
 
 app_commands_choices = {
     "dev": {"Reload all extensions": "reload", "Shutdown bot": "stop"}

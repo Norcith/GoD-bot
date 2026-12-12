@@ -32,6 +32,11 @@ class AmazingBot(commands.Bot):
         if self.session is not None:
             await self.session.close()
 
+    async def add_cog(self, cog: commands.Cog, /, **kwargs):
+        if cog.qualified_name in config.disabled_cogs:
+            logger.info(f"Cog {cog.qualified_name} is disabled")
+            return
+        await super().add_cog(cog, **kwargs)
 
 
 intents = discord.Intents.default()
