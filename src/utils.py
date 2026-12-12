@@ -4,10 +4,62 @@ import aiohttp
 import discord
 
 from src import config
-from src.objects import _DEFAULT, KiaiError, _Default, bot
+from src.bot import bot
+from src.errors import KiaiError
+
+
+class _Default:
+    pass
+
+
+_DEFAULT = _Default()
+
+
+async def is_valid(
+    payload: discord.RawReactionActionEvent,
+    correct_id: int | None,
+    correct_channel: int | None | _Default = _DEFAULT,
+    correct_count: int | None = 1,
+) -> bool:
+    """Only works with custom emojis"""
+
+    if isinstance(correct_channel, _Default):
+        correct_channel = config.channels["guess"]
+
+    if correct_channel is not None and payload.channel_id != correct_channel:
+        return False
+
+    if correct_id is not None and payload.emoji.id != correct_id:
+        return False
+
+    if correct_count is not None:
+        message = await get_message(payload.channel_id, payload.message_id)
+        return isinstance(message, discord.Message) and any(
+            r.count == correct_count and getattr(r.emoji, "id", None) == correct_id
+            for r in message.reactions
+        )
+
+    return True
+
+
+async def addxp(user: int, xp: int):
+    try:
+        async with bot.session.patch(  # pyright: ignore[reportOptionalMemberAccess]
+            f"https://www.kiai.app/api/v2/{config.guild_id}/member/{user}/xp",
+            headers={
+                "authorization": config.kiai_token,
+                "Content-Type": "application/json",
+            },
+            json={"xp": xp},
+        ) as response:
+            if response.status != 200:
+                raise KiaiError(f"{response.status}: {await response.text()}")
+    except (aiohttp.ClientError, TimeoutError) as e:
+        raise KiaiError(str(e)) from e
+
 
 #################
-# # Get functions
+# Get functions #
 #################
 
 
@@ -94,7 +146,7 @@ async def get_role(role_id: int) -> discord.Role | None:
 
 
 ##############
-# # Decorators
+# Decorators #
 ##############
 
 
@@ -115,49 +167,3 @@ def needs_member(func):
         await func(self, ctx)
 
     return wrapper
-
-
-###################
-
-
-async def is_valid(
-    payload: discord.RawReactionActionEvent,
-    correct_id: int | None,
-    correct_channel: int | None | _Default = _DEFAULT,
-    correct_count: int | None = 1,
-) -> bool:
-    """Only works with custom emojis"""
-
-    if isinstance(correct_channel, _Default):
-        correct_channel = config.channels["guess"]
-
-    if correct_channel is not None and payload.channel_id != correct_channel:
-        return False
-
-    if correct_id is not None and payload.emoji.id != correct_id:
-        return False
-
-    if correct_count is not None:
-        message = await get_message(payload.channel_id, payload.message_id)
-        return isinstance(message, discord.Message) and any(
-            r.count == correct_count and getattr(r.emoji, "id", None) == correct_id
-            for r in message.reactions
-        )
-
-    return True
-
-
-async def addxp(user: int, xp: int):
-    try:
-        async with bot.session.patch(  # pyright: ignore[reportOptionalMemberAccess]
-            f"https://www.kiai.app/api/v2/{config.guild_id}/member/{user}/xp",
-            headers={
-                "authorization": config.kiai_token,
-                "Content-Type": "application/json",
-            },
-            json={"xp": xp},
-        ) as response:
-            if response.status != 200:
-                raise KiaiError(f"{response.status}: {await response.text()}")
-    except (aiohttp.ClientError, TimeoutError) as e:
-        raise KiaiError(str(e)) from e

@@ -2,32 +2,15 @@ import discord
 from discord import app_commands
 from loguru import logger
 
-import src.database.tables as db
 from src import config
-from src.objects import DiscordToLoguru, ReportableError, bot
+from src.bot import bot
+from src.errors import ReportableError
+from src.logs import DiscordToLoguru
 
 
 @bot.event
 async def on_ready():
     logger.success("Bot online")
-
-
-async def init_db():
-    await db.init()
-
-
-async def load_cogs():
-    for ext in config.cogs:
-        await bot.load_extension(ext)
-
-
-async def stop_db():
-    if db.conn is not None:
-        await db.conn.close()
-
-
-bot.startup_hooks += [init_db, load_cogs]  # DB before cogs, since cogs use it
-bot.shutdown_hooks.append(stop_db)
 
 
 @bot.tree.error

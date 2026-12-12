@@ -2,8 +2,7 @@ import aiosqlite
 from loguru import logger
 
 from src import config
-
-from .wrapper import DynamicTable, StaticTable
+from src.database.wrapper import DynamicTable, StaticTable
 
 conn = None
 
