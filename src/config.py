@@ -18,7 +18,10 @@ guild_id = 1497267597631029329
 owner_id = 1165220639460818994
 
 
-extensions = ["src.cogs.achievements"]
+extensions = [
+    "src.cogs.achievements",
+    "src.cogs.events"
+]  # fmt: skip
 disabled_cogs = []
 
 
