@@ -9,12 +9,12 @@ class BusCog(BetterCog):
     async def cog_load(self):
         for event, handlers in self.BUS_HANDLERS.items():
             for h in handlers:
-                bus.on(event)(h)
+                evbus.on(event)(h)
 
     async def cog_unload(self):
         for event, handlers in self.BUS_HANDLERS.items():
             for h in handlers:
-                bus.unsubscribe(event, h)
+                evbus.unsubscribe(event, h)
 
 
-bus = EventBus()  # HACK: Modules using the logger are imported through discord-py's auto cog importing         #fmt: skip
+evbus = EventBus()  # HACK: Modules using the logger are imported through discord-py's auto cog importing         #fmt: skip
