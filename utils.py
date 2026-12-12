@@ -20,7 +20,7 @@ async def get_channel(
 
     try:
         return await bot.fetch_channel(channel_id)
-    except discord.NotFound:
+    except discord.HTTPException:
         return None
 
 
@@ -37,7 +37,7 @@ async def get_message(
 
     try:
         return await fetched_channel.fetch_message(message_id)
-    except discord.NotFound:
+    except discord.HTTPException:
         return None
 
 
@@ -48,7 +48,7 @@ async def get_guild() -> discord.Guild | None:
 
     try:
         return await bot.fetch_guild(config.guild_id)
-    except discord.NotFound:
+    except discord.HTTPException:
         return None
 
 
@@ -59,7 +59,7 @@ async def get_user(user_id: int) -> discord.User | None:
 
     try:
         return await bot.fetch_user(user_id)
-    except discord.NotFound:
+    except discord.HTTPException:
         return None
 
 
@@ -74,7 +74,7 @@ async def get_member(user_id: int) -> discord.Member | None:
 
     try:
         return await guild.fetch_member(user_id)
-    except discord.NotFound:
+    except discord.HTTPException:
         return None
 
 
@@ -89,7 +89,7 @@ async def get_role(role_id: int) -> discord.Role | None:
 
     try:
         return await guild.fetch_role(role_id)
-    except discord.NotFound:
+    except discord.HTTPException:
         return None
 
 
