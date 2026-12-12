@@ -58,6 +58,10 @@ class LoggableError(Exception):
     pass
 
 
+class KiaiError(LoggableError):
+    pass
+
+
 intents = discord.Intents.default()
 intents.reactions = True
 intents.members = True

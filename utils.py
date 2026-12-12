@@ -1,10 +1,11 @@
 import functools
 
+import aiohttp
 import discord
 from loguru import logger
 
 import config
-from objects import bot
+from objects import KiaiError, bot
 
 #################
 # # Get functions
@@ -148,18 +149,16 @@ async def is_valid(
 
 
 async def addxp(user: int, xp: int):
-    async with bot.session.patch(  # pyright: ignore[reportAttributeAccessIssue]
-        f"https://www.kiai.app/api/v2/{config.guild_id}/member/{user}/xp",
-        headers={
-            "authorization": config.kiai_token,
-            "Content-Type": "application/json",
-        },
-        json={"xp": xp},
-    ) as response:
-        data = await response.json()
-        if response.status != 200:
-            raise RuntimeError(data)
-
-
-def log(msg):
-    logging.log(15, msg)
+    try:
+        async with bot.session.patch(  # pyright: ignore[reportOptionalMemberAccess]
+            f"https://www.kiai.app/api/v2/{config.guild_id}/member/{user}/xp",
+            headers={
+                "authorization": config.kiai_token,
+                "Content-Type": "application/json",
+            },
+            json={"xp": xp},
+        ) as response:
+            if response.status != 200:
+                raise KiaiError(f"{response.status}: {await response.text()}")
+    except (aiohttp.ClientError, TimeoutError) as e:
+        raise KiaiError(str(e)) from e
