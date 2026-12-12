@@ -2,9 +2,9 @@ import discord
 from discord import app_commands
 from loguru import logger
 
-import config
-import database.tables as db
-from objects import ReportableError, bot
+import src.database.tables as db
+from src import config
+from src.objects import ReportableError, bot
 
 
 @bot.event

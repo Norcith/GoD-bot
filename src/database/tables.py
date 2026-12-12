@@ -1,9 +1,7 @@
-import os
-
 import aiosqlite
 from loguru import logger
 
-import config
+from src import config
 
 from .wrapper import DynamicTable, StaticTable
 
@@ -18,13 +16,12 @@ async def init():
     global conn
     global wins, support, achievements
 
-    DB_PATH = os.path.join(os.path.dirname(__file__), "bot.db")
-    conn = await aiosqlite.connect(DB_PATH)
+    conn = await aiosqlite.connect(config.DB_PATH)
 
     support = StaticTable(conn, "main", str)
     wins = StaticTable(conn, "wins", int)
     achievements = DynamicTable(
-        conn, "advancements", config.table_defaults["advancements"]
+        conn, "achievements", config.table_defaults["achievements"]
     )
     await support.init()
     await wins.init()

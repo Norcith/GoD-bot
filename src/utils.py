@@ -3,8 +3,8 @@ import functools
 import aiohttp
 import discord
 
-import config
-from objects import _DEFAULT, KiaiError, _Default, bot
+from src import config
+from src.objects import _DEFAULT, KiaiError, _Default, bot
 
 #################
 # # Get functions

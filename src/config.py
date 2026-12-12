@@ -1,8 +1,16 @@
 import os
+from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv(override=True, verbose=True)
+ROOT = Path(__file__).resolve().parents[1]
+
+DATA_DIR = ROOT / "data"
+DATA_DIR.mkdir(exist_ok=True)
+DB_PATH = DATA_DIR / "bot.db"
+
+
+load_dotenv(ROOT / ".env", verbose=True)
 bot_token = str(os.environ["DISCORD_KEY"])
 kiai_token = str(os.environ["KIAI_KEY"])
 
