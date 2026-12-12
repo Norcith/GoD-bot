@@ -35,7 +35,7 @@ class StaticTable:
             f"SELECT value FROM {self.name} WHERE key = ?", (str(key),)
         )
         data = await cursor.fetchone()
-        if data is None:
+        if data is None or data[0] is None:
             return default
         else:
             return json.loads(data[0])
