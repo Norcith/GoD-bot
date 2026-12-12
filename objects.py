@@ -2,7 +2,7 @@ import sys
 
 import aiohttp
 import discord
-from async_event_bus import EventBus, ExceptionStrategy
+from async_event_bus import EventBus
 from discord.ext import commands
 from loguru import logger
 
@@ -11,7 +11,7 @@ class AmazingBot(commands.Bot):
     session: aiohttp.ClientSession | None
 
     def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)  # whatever that does
+        super().__init__(*args, **kwargs)
         self.session = None
         self.startup_hooks = []
         self.shutdown_hooks = []
@@ -30,23 +30,16 @@ class AmazingBot(commands.Bot):
 
 
 class BusCog(commands.Cog):
-    BUS_HANDLERS: dict[str, list] = {}
+    BUS_HANDLERS: dict[str, list]
 
     async def cog_load(self):
         for event, handlers in self.BUS_HANDLERS.items():
             for h in handlers:
-                weight = 1
-                if isinstance(h, tuple):
-                    weight = h[1]
-                    h = h[0]
-
-                bus.on(event, weight=weight)(h)
+                bus.on(event)(h)
 
     async def cog_unload(self):
         for event, handlers in self.BUS_HANDLERS.items():
             for h in handlers:
-                if isinstance(h, tuple):
-                    h = h[0]
                 bus.unsubscribe(event, h)
 
 
@@ -79,4 +72,4 @@ logger.level("ALERT", 35, "<red><bold>")
 logger.add(sys.stderr, level=20)
 # logger.add(test, level=30, format="{message}", enqueue=True)
 
-bus = EventBus(exception_strategy=ExceptionStrategy.RAISE)  # HACK: Modules using the logger are imported through discord-py's auto cog importing         #fmt: skip
+bus = EventBus()  # HACK: Modules using the logger are imported through discord-py's auto cog importing         #fmt: skip
