@@ -4,7 +4,7 @@ import aiohttp
 import discord
 
 import config
-from objects import KiaiError, bot
+from objects import _DEFAULT, KiaiError, _Default, bot
 
 #################
 # # Get functions
@@ -123,10 +123,14 @@ def needs_member(func):
 async def is_valid(
     payload: discord.RawReactionActionEvent,
     correct_id: int | None,
-    correct_channel: int | None = config.channels["guess"],
+    correct_channel: int | None | _Default = _DEFAULT,
     correct_count: int | None = 1,
 ) -> bool:
     """Only works with custom emojis"""
+
+    if isinstance(correct_channel, _Default):
+        correct_channel = config.channels["guess"]
+
     if correct_channel is not None and payload.channel_id != correct_channel:
         return False
 
