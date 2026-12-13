@@ -150,13 +150,17 @@ async def get_role(role_id: int) -> discord.Role | None:
 ##############
 
 
-async def is_allowed(interaction: discord.Interaction) -> bool:
-    """Should be used with @app_commands.check()"""
-    member = interaction.user
+async def is_allowed(member: discord.Member | discord.User) -> bool:
     return isinstance(member, discord.Member) and (
         member.guild_permissions.administrator
         or any(r.id == config.roles["host"] for r in member.roles)
     )
+
+
+async def p_is_allowed(interaction: discord.Interaction) -> bool:
+    """Should be used with @app_commands.check()"""
+    member = interaction.user
+    return await is_allowed(member)
 
 
 def needs_member(func):

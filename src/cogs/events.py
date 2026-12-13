@@ -39,5 +39,7 @@ class Events(BetterCog):
     ##
     @commands.Cog.listener()
     async def on_raw_reaction_add(self, payload: discord.RawReactionActionEvent):
+
+        # Win
         if await utils.is_valid(payload, config.emojis["correct"]["id"]):
-            await self.send_event("win")
+            await self.send_event("win", payload)
