@@ -1,5 +1,8 @@
 import discord
+
+from src import utils
 from src.bus import BusCog
+from src.database import tables as db
 
 
 async def setup(bot):
@@ -19,4 +22,37 @@ class AutoAchievements(BusCog):
         self.bot = bot
         super().__init__()
 
-        self.BUS_HANDLERS = {}
+        self.BUS_HANDLERS = {
+            "win": [
+                self.backtoback,
+                self.letotherswin,
+                self.dreamcrusher,
+                self.puregeniusstrategy,
+            ],
+        }
+
+    async def backtoback(self, ctx):
+        member = ctx.args[0]
+        if await db.support.get("win_streak", 0) == 2:
+            await achieve(1500514541832765501, member)
+
+    async def letotherswin(self, ctx):
+        member = ctx.args[0]
+        if await db.support.get("win_streak", 0) == 3:
+            await achieve(1500514591568953467, member)
+
+    async def dreamcrusher(self, ctx):
+        member = ctx.args[0]
+        old_win_streak = await db.support.get("old_win_streak", 0)
+        win_streak = await db.support.get("win_streak", 0)
+        if old_win_streak >= 2 and win_streak == 1:
+            await achieve(1500514622397218977, member)
+
+    async def puregeniusstrategy(self, ctx):
+        member = ctx.args[0]
+        message = ctx.args[1]
+        premove_end = ctx.args[2]
+        this_timestamp = utils.message_timespamp(message)
+
+        if premove_end is None or this_timestamp < premove_end:
+            await achieve(1500514658484748440, member)

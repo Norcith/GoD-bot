@@ -54,28 +54,24 @@ roles = {"ping": 1497268204714852544, "host": 1502304039763710164}
 
 rarities = ["🟢", "🟡", "🟠", "🔵"]
 achievements = {
-    "backtoback": {
+    1500514541832765501: {
         "label": "Back to back!",
         "xp_k": 10,
-        "id": 1500514541832765501,
         "rarity": 1,
     },
-    "letotherswin": {
+    1500514591568953467: {
         "label": "Let others win!",
         "xp_k": 20,
-        "id": 1500514591568953467,
         "rarity": 2,
     },
-    "dreamcrusher": {
+    1500514622397218977: {
         "label": "Dreamcrusher",
         "xp_k": 10,
-        "id": 1500514622397218977,
         "rarity": 1,
     },
-    "puregeniusstrategy": {
+    1500514658484748440: {
         "label": "Pure. Genius. Strategy.",
         "xp_k": 40,
-        "id": 1500514658484748440,
         "rarity": 2,
     },
 }
