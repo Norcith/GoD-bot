@@ -29,7 +29,7 @@ app_commands_choices = {
     "dev": {"Reload all extensions": "reload", "Shutdown bot": "stop"}
 }
 
-table_defaults = {"achievements": []}
+table_defaults = {"achievements": ["flawless"]}
 
 hint_escape = ":black_circle:"
 
@@ -98,8 +98,6 @@ winroles = {
 #####################
 # DYNAMIC VARIABLES #
 #####################
-
-achievements_reverted = {achievements[i]["id"]: i for i in achievements}
 
 winrole_thresholds = [i for i in winroles]
 

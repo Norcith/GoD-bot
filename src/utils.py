@@ -17,11 +17,11 @@ _DEFAULT = _Default()
 
 async def is_valid(
     payload: discord.RawReactionActionEvent,
-    correct_id: int | None,
+    correct_ids: list[int] | None,
     correct_channel: int | None | _Default = _DEFAULT,
     correct_count: int | None = 1,
 ) -> bool:
-    """Only works with custom emojis"""
+    """Validate a custom emoji event and check the count of any allowed emoji."""
 
     if isinstance(correct_channel, _Default):
         correct_channel = config.channels["guess"]
@@ -29,13 +29,15 @@ async def is_valid(
     if correct_channel is not None and payload.channel_id != correct_channel:
         return False
 
-    if correct_id is not None and payload.emoji.id != correct_id:
+    emoji_id = payload.emoji.id
+    if correct_ids is not None and emoji_id not in correct_ids:
         return False
 
     if correct_count is not None:
+        counted_ids = correct_ids if correct_ids is not None else [emoji_id]
         message = await get_message(payload.channel_id, payload.message_id)
         return isinstance(message, discord.Message) and any(
-            r.count == correct_count and getattr(r.emoji, "id", None) == correct_id
+            r.count == correct_count and getattr(r.emoji, "id", None) in counted_ids
             for r in message.reactions
         )
 
