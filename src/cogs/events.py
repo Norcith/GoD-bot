@@ -43,3 +43,14 @@ class Events(BetterCog):
         # Win
         if await utils.is_valid(payload, config.emojis["correct"]["id"]):
             await self.send_event("win", payload)
+
+    @commands.Cog.listener()
+    async def on_message(self, message: discord.Message):
+
+        # Hint
+        if (
+            config.roles["ping"] in message.raw_role_mentions
+            and not message.content.startswith(config.hint_escape)
+            and await utils.is_allowed(message.author)
+        ):
+            await self.send_event("hint", message)

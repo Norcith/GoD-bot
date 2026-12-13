@@ -58,6 +58,10 @@ async def addxp(user: int, xp: int):
         raise KiaiError(str(e)) from e
 
 
+def message_timespamp(message: discord.Message):
+    return int(message.created_at.timestamp() * 1000)
+
+
 #################
 # Get functions #
 #################

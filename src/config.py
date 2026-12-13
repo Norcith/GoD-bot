@@ -31,6 +31,7 @@ app_commands_choices = {
 
 table_defaults = {"achievements": []}
 
+hint_escape = ":black_circle:"
 
 channels = {
     "guess": 1497267598663090188,

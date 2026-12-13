@@ -40,3 +40,11 @@ async def win(interaction: discord.RawReactionActionEvent):
     await db.support.set("win_streak", win_streak)
 
     return (member, message, premove_end)
+
+
+async def hint(message: discord.Message):
+    if await db.support.get("premove_end", None) is None:
+        timestamp = utils.message_timespamp(message)
+        await db.support.set("premove_end", timestamp)
+
+    return (message,)
