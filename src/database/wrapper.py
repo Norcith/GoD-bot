@@ -97,8 +97,12 @@ class DynamicTable:
         else:
             return json.loads(data[0])
 
-    # Not required atm
-    # async def dump(self) -> dict:
-    #    cursor = await self.conn.execute(f"SELECT * FROM {self.name}")
-    #    data = await cursor.fetchall()
-    #    return {i[0]: i[1] for i in data}
+    async def set_column(self, column: str, value: Any):
+        if column not in self.columns:
+            raise ValueError(f"Unknown column: {column}")
+
+        await self.conn.execute(
+            f"UPDATE {self.name} SET {column} = ?",
+            (json.dumps(value),),
+        )
+        await self.conn.commit()
