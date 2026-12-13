@@ -1,24 +1,15 @@
-When you raise LoggableError("role") inside an except, write except discord.HTTPException as e: raise LoggableError("role") from e. from e keeps the original traceback attached, so the handler’s logging.error(..., exc_info=error) shows the real cause. Use one convention: ReportableError for “your input was wrong”, LoggableError for “something broke”, and both in the handler above.
-
-
 # Notes:
 
-- Weights: 
-  - Win:
-    - 0: Doesn't require hints
-    - 2: Generates data that may be necessary to others
-
-- Only ReportableError and predicate checks are handled automatically GENERATED FROM A COMMAND
 - Guesses ≠ Premoves
 - Guess detection = Reactions ≠ Messages
-- No user inputs in SQL f-strings (duh)
-- Use Messageables when possible
 
 # DRAFTs:
 - Achievement candidates channel?
 - When logging, maybe use same output/handling pattern for reportableerror and loggableerror
 
 # FIXMEs
+- Mention dependcy for hints -> pinning and db if manually unpinned
+
 
 # TESTs
 
@@ -39,7 +30,6 @@ When you raise LoggableError("role") inside an except, write except discord.HTTP
 - ~~Dreamcrusher - Break someone’s back to back streak - 10k~~
 
 - ~~Pure. Genius. Strategy. - Win with a premove - 40k~~
-- Frenzy - Premove 5 times in one round - 10k
 
 - Flawless - Get a streak of 8 guesses without any inaccuracies, mistakes or blunders - 5k
 - Brilliant? - Get two great guesses in a row - 10k
@@ -70,3 +60,4 @@ When you raise LoggableError("role") inside an except, write except discord.HTTP
 - _@Infected? - Guess frogspawn - Nothing_
 - _@Following the meta. - Premove potato (only one achievement will be given per premove session) - Nothing_
 - _Those who forget history are doomed to repeat it - Have all of your guesses in a round be mistakes (at least 5)(All guesses must be different)- Nothing_
+- _Frenzy - Premove 5 times in one round - 10k_
