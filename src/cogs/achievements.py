@@ -29,6 +29,12 @@ class AutoAchievements(BusCog):
                 self.dreamcrusher,
                 self.puregeniusstrategy,
             ],
+            "guess": [
+                self.flawless,
+            ],
+            "negative_react": [
+                self.flawless_reset,
+            ],
         }
 
     async def backtoback(self, ctx):
@@ -56,3 +62,14 @@ class AutoAchievements(BusCog):
 
         if premove_end is None or this_timestamp < premove_end:
             await achieve(1500514658484748440, member)
+
+    async def flawless(self, ctx):
+        member = ctx.args[0]
+        streak = await db.achievements.get(member.id, "flawless", 0)
+        streak += 1
+        if streak == 8:
+            await achieve(-1, member)
+
+    async def flawless_reset(self, ctx):
+        member = ctx.args[0]
+        await db.achievements.set(member.id, "flawless", 0)
