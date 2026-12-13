@@ -5,8 +5,8 @@ from loguru import logger
 
 logger.remove()
 logger.level("ALERT", 35, "<red><bold>")
+logger.level("TEST", 30, "<yellow><italic><bold>")
 logger.add(sys.stderr, level=20)
-# logger.add(test, level=30, format="{message}", enqueue=True)
 
 
 class DiscordToLoguru(logging.Handler):
