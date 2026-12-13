@@ -2,9 +2,10 @@ import discord
 from async_event_bus import MultipleError
 from discord.ext import commands
 
-from src import config, utils
+from src import config, event_processing, utils
 from src.bot import BetterCog
 from src.bus import evbus
+from src.errors import Abort
 from src.logs import logger
 
 
@@ -17,8 +18,16 @@ class Events(BetterCog):
         self.bot = bot
         super().__init__()
 
+    ##
     @staticmethod
-    async def send_event(key, *args, expand=True, **kwargs):
+    async def send_event(key, *args, expand=False, **kwargs):
+        prepare = getattr(event_processing, key, None)
+        if prepare is not None:
+            kwargs = {}
+            try:
+                args = await prepare(*args, **kwargs)
+            except Abort:
+                return
         try:
             await evbus.emit(
                 key, *args, **kwargs, expand_args=expand, expand_kwargs=expand
@@ -27,6 +36,7 @@ class Events(BetterCog):
             for exc in e.exceptions:
                 logger.opt(exception=exc).error(f"'{key}' event failed!")
 
+    ##
     @commands.Cog.listener()
     async def on_raw_reaction_add(self, payload: discord.RawReactionActionEvent):
         if await utils.is_valid(payload, config.emojis["correct"]["id"]):

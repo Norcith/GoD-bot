@@ -8,3 +8,7 @@ class LoggableError(Exception):
 
 class KiaiError(LoggableError):
     pass
+
+
+class Abort(Exception):
+    """An exception indicating that the current process should be aborted"""
