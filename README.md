@@ -4,10 +4,10 @@ A work in progress discord bot written in python that aims to automate redundant
 
 *Guess or Die is a trivia game that takes place on YouTuber NewKiddo’s discord server where you must guess a minecraft item with gradual hints. Invite link: https://discord.gg/wf2HAY2Y3S*
 
-## Bug reports & Suggestions:
+## Bug reports & Suggestions
 *This section is a work in progress as the bot is not yet finished. The reason why it’s here and not in `CONTRIBUTING.md` is to allow people who are new to github to find it easier.*
 
-## Features:
+## Features
 ### Automated features
 - Detection and granting of more than half of the achievements
 - Pinning and unpinning of hints
@@ -19,5 +19,13 @@ A work in progress discord bot written in python that aims to automate redundant
 - Easier win manipulation and viewing for hosts and players
 - Detection of potential hits for achievements that can’t be fully automated
 
-## AI statement
-AI was used in this project for assistance in bug hunting and documentation purposes. No AI-generated code is present in the project. I understand all the code and take full responsibility for it.
+## Other info
+### AI statement
+## AI Disclosure
+AI tools were used strictly for bug hunting and research. 
+All code in this repository was written, reviewed, and verified by me.
+
+### Why python ?
+Python was the language I was used most comfortable with when starting this project. I don’t hate it enough to move it to something else.
+### Why ARR ?
+This project is licensed all rights reserved while it is still a work in progress. It will be available as MIT once finished.
