@@ -20,7 +20,6 @@ A work in progress discord bot written in python that aims to automate redundant
 - Detection of potential hits for achievements that can’t be fully automated
 
 ## Other info
-### AI statement
 ## AI Disclosure
 AI tools were used strictly for bug hunting and research. 
 All code in this repository was written, reviewed, and verified by me.
