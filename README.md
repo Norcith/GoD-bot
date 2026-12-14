@@ -18,3 +18,6 @@ A work in progress discord bot written in python that aims to automate redundant
 - Easier achievement manipulation for hosts 
 - Easier win manipulation and viewing for hosts and players
 - Detection of potential hits for achievements that can’t be fully automated
+
+## AI statement
+AI was used in this project for assistance in bug hunting and documentation purposes. No AI-generated code is present in the project. I understand all the code and take full responsibility for it.
