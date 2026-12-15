@@ -1,4 +1,3 @@
-*The codebase is currently going through a rewrite. The currently worked on branch is `rewrite`*
 # GoD-bot
 A work in progress discord bot written in python that aims to automate redundant and annoying features of DiscKiddo’s Guess or Die game.
 
@@ -25,7 +24,7 @@ AI tools were used strictly for bug hunting and research.
 All code in this repository was written, reviewed, and verified by me.
 
 ### Why python ?
-Python was the language I was used most comfortable with when starting this project. I don’t hate it enough to move it to something else.
+Python was the language I was most comfortable with when starting this project. I don’t hate it enough to move to something else.
 
 ### Why ARR ?
 This project is licensed all rights reserved while it is still a work in progress. It will be available as MIT once finished.
