@@ -92,10 +92,10 @@ class DynamicTable:
             f"SELECT {column} FROM {self.name} WHERE user = ?", (str(user),)
         )
         data = await cursor.fetchone()
-        if data is None:
+        if data is None or data[0] id None:
             return default
-        else:
-            return json.loads(data[0])
+        
+        return json.loads(data[0])
 
     async def set_column(self, column: str, value: Any):
         if column not in self.columns:
